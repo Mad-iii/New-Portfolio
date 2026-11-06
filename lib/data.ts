@@ -5,10 +5,10 @@ export const profile = {
   studio: "Aghaaz",
   tagline:
     "White-label automation for marketing agencies: client reporting, lead follow-up and creative pipelines, delivered under your brand.",
-  calUrl: "https://cal.com/[your-handle]/15min",
-  email: "[you@example.com]",
+  calUrl: "https://cal.com/mahd-sadiq/15min",
+  email: "mahdsadiq180@gmail.com",
   github: "https://github.com/Mad-iii",
-  linkedin: "https://www.linkedin.com/in/[your-handle]",
+  linkedin: "https://www.linkedin.com/in/mahd-sadiq/",
   timezone: "Pakistan (UTC+5)",
 };
 
