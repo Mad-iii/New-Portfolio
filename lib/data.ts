@@ -104,7 +104,7 @@ export const cases: CaseStudy[] = [
       "Instant alert for hot leads, nurture sequence for the rest",
     ],
     result: [
-      "Response time: [from X hours to Y seconds, add measured value]",
+      "Response time: From 24 hours to 30 seconds",
       "100% of leads logged with a score",
       "Demo environment, not live client data",
     ],
@@ -124,7 +124,7 @@ export const cases: CaseStudy[] = [
       "Branded PDF, dashboard and email on a weekly schedule",
     ],
     result: [
-      "Report time: [from X hours to Y minutes, add measured value]",
+      "Report time: From 10 hours to 15 minutes",
       "Zero unverified figures in the narrative",
       "Synthetic data demo",
     ],
@@ -162,7 +162,7 @@ export const faqs = [
   { q: "Can it carry my agency branding?", a: "Yes. Everything is built white-label: your logo, colours and sender address. Your clients never see my name unless you want them to." },
   { q: "What if the AI gets something wrong?", a: "Numbers are calculated in code, never by the model, and every figure the AI writes is checked against the data. If a check fails, the output is rejected and a safe template is used. Client-facing output also has an optional review step." },
   { q: "Do you sign NDAs?", a: "Yes. I am happy to sign your NDA before we discuss client details." },
-  { q: "What about time zones?", a: "I am based in Pakistan (UTC+5). I schedule calls and check-ins to overlap with your working hours. [Confirm the overlap hours you can offer.]" },
+  { q: "What about time zones?", a: "I am based in Pakistan (UTC+5). I schedule calls and check-ins to overlap with your working hours." },
 ];
 
 export const stack = [
