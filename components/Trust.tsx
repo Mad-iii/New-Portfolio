@@ -135,13 +135,6 @@ export default function Trust() {
                 </motion.div>
               );
             })}
-            <div className={`rounded-2xl border border-dashed bg-surface p-5 transition-colors ${rejected ? "border-bad" : "border-line"}`}>
-              <small className="text-muted">ROAS</small>
-              <b className="block text-4xl leading-tight text-muted">n/a</b>
-              <em className={`text-[13px] not-italic ${rejected ? "text-bad" : "text-muted"}`}>
-                {rejected ? "✗ not in fact sheet → template used" : "not in fact sheet"}
-              </em>
-            </div>
           </div>
         </div>
 
