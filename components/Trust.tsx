@@ -9,6 +9,7 @@ const kpis = [
   { id: "conv", label: "Conversions", to: 212, prefix: "", dec: 0, delta: "+11.0% WoW" },
   { id: "spend", label: "Spend", to: 4820, prefix: "$", dec: 0, delta: "+6.2% WoW" },
   { id: "cpa", label: "CPA", to: 22.74, prefix: "$", dec: 2, delta: "−4.4% WoW" },
+  { id: "roas", label: "ROAS", to: 5.1, prefix: "", dec: 1, delta: "+8.3% WoW" },
 ];
 
 type Tok = { t: string; id?: string; bad?: boolean };
@@ -16,7 +17,7 @@ const sentence: Tok[] = [
   { t: "Conversions rose " }, { t: "11%", id: "conv" },
   { t: " week over week while spend grew " }, { t: "6.2%", id: "spend" },
   { t: ". CPA fell to " }, { t: "$22.74", id: "cpa" },
-  { t: ", and ROAS reached " }, { t: "5.1", bad: true }, { t: "." },
+  { t: ", and ROAS reached " }, { t: "5.1", id: "roas" }, { t: "." },
 ];
 const checkable = sentence.map((s, i) => (s.id || s.bad ? i : -1)).filter((i) => i >= 0);
 
@@ -134,6 +135,13 @@ export default function Trust() {
                 </motion.div>
               );
             })}
+            <div className={`rounded-2xl border border-dashed bg-surface p-5 transition-colors ${rejected ? "border-bad" : "border-line"}`}>
+              <small className="text-muted">ROAS</small>
+              <b className="block text-4xl leading-tight text-muted">n/a</b>
+              <em className={`text-[13px] not-italic ${rejected ? "text-bad" : "text-muted"}`}>
+                {rejected ? "✗ not in fact sheet → template used" : "not in fact sheet"}
+              </em>
+            </div>
           </div>
         </div>
 
