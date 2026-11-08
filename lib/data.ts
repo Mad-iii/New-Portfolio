@@ -91,7 +91,7 @@ export type CaseStudy = {
 export const cases: CaseStudy[] = [
   {
     id: "lead",
-    metric: { value: "<30s", label: "first reply (demo)" },
+    metric: { value: "<30s", label: "First reply (demo)" },
     icon: "lead",
     tag: "Demo project · Dental clinic",
     title: "Instant lead response and qualification",
