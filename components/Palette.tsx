@@ -1,6 +1,6 @@
 "use client";
 import { useEffect, useRef, useState } from "react";
-import { profile } from "@/lib/data";
+import { links, profile } from "@/lib/data";
 
 type Action = { l: string; k: string; f: () => void };
 const go = (id: string) => () => document.getElementById(id)?.scrollIntoView();
@@ -15,6 +15,7 @@ const actions: Action[] = [
   { l: "About and FAQ", k: "Go to", f: go("about") },
   { l: "Contact", k: "Go to", f: go("contact") },
   { l: "Book a 15-minute call", k: "Action", f: () => window.open(profile.calUrl) },
+  { l: "Ad-creative demo", k: "Open", f: () => window.open(links.creativeDemo) },
   { l: "Copy email", k: "Action", f: () => { navigator.clipboard?.writeText(profile.email).catch(() => {}); } },
   { l: "Back to top", k: "Action", f: () => window.scrollTo({ top: 0 }) },
 ];

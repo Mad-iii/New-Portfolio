@@ -21,6 +21,8 @@ export const links = {
   leadDemo: "https://script.google.com/macros/s/AKfycbxAph9nvjTCQ2vsx9qyVQ8cKjQZ3OiEJxkuEThaVyHEO-znLcZtOTCnzBpbWkCfjwy6/exec",
   reportDemo: "https://mad-iii.github.io/client-reporting-automation/",
   reportRepo: "https://github.com/Mad-iii/client-reporting-automation",
+  creativeDemo: "https://ad-creative-pipeline-orpin.vercel.app",
+  creativeRepo: "https://github.com/Mad-iii/Ad-Creative-Pipeline",
 };
 
 export const stages = [
@@ -86,6 +88,8 @@ export type CaseStudy = {
   result: string[];
   metric?: { value: string; label: string };
   video?: string; // e.g. "/videos/lead.mp4", optional hover loop
+  demo?: string;
+  repo?: string;
 };
 
 export const cases: CaseStudy[] = [
@@ -93,6 +97,7 @@ export const cases: CaseStudy[] = [
     id: "lead",
     metric: { value: "<30s", label: "First reply (demo)" },
     icon: "lead",
+    demo: links.leadDemo,
     tag: "Demo project · Dental clinic",
     title: "Instant lead response and qualification",
     summary: "Leads get a reply in seconds, are scored automatically, and hot ones alert the team immediately.",
@@ -113,6 +118,8 @@ export const cases: CaseStudy[] = [
     id: "reporting",
     metric: { value: "~7 hrs", label: "saved / client / month (est.)" },
     icon: "report",
+    demo: links.reportDemo,
+    repo: links.reportRepo,
     tag: "Demo project · Agency reporting",
     title: "Weekly client reports in minutes, not hours",
     summary: "Branded PDF, live dashboard and email, with an AI summary where every number is verified.",
@@ -131,17 +138,26 @@ export const cases: CaseStudy[] = [
   },
   {
     id: "creative",
-    metric: { value: "WIP", label: "in build" },
+    metric: { value: "4 of 15", label: "blocked by code checks (seeded demo)" },
     icon: "creative",
-    tag: "In progress · E-commerce",
+    demo: links.creativeDemo,
+    repo: links.creativeRepo,
+    tag: "Demo project · E-commerce",
     title: "AI ad-creative pipeline with human approval",
-    summary: "Copy angles and creative variations in batches, with an approval step to protect brand quality.",
-    problem: "Creative volume is the bottleneck in paid social, and raw AI output is inconsistent.",
+    summary: "Copy angles and variants in batches. Code checks every one, a human approves, only approved copy ships.",
+    problem: "Creative volume is the bottleneck in paid social, and raw AI output is inconsistent and can invent claims.",
     built: [
-      "Pipeline design: brief in, copy angles and variations out, in batches",
-      "Approval queue so nothing ships unreviewed",
+      "Brief and fact sheet in, 5 angles and 3 variants per angle out",
+      "Plain-code checks on every variant: banned words, length limits, claims not in the fact sheet, and near-duplicates at 70% word overlap",
+      "Approval queue with edit (checks re-run on save), reject-with-reason, regenerate and a timestamped audit log",
+      "Model output validated with zod, with automatic failover to a backup model",
+      "CSV export of approved copy only, hardened against spreadsheet formula injection",
     ],
-    result: ["In build. Live demo and code coming soon."],
+    result: [
+      "Demo batch of 15 variants with 4 blocked on purpose, one for each kind of check failure",
+      "Nothing is exported without a human approval",
+      "Works without an API key via a cached sample batch. Copy only, no image generation or ad publishing",
+    ],
   },
 ];
 

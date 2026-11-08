@@ -18,7 +18,7 @@ White-label AI automation for marketing agencies: client reporting, lead follow-
 | --- | --- | --- |
 | Client reporting automation | https://mad-iii.github.io/client-reporting-automation/ | https://github.com/Mad-iii/client-reporting-automation |
 | Lead follow-up and qualification | Google Apps Script web app (linked from the site) | n/a |
-| AI ad-creative pipeline with human approval | In build | In build |
+| AI ad-creative pipeline with human approval | https://ad-creative-pipeline-orpin.vercel.app | https://github.com/Mad-iii/Ad-Creative-Pipeline |
 
 Demos use synthetic data. No real client data appears anywhere on the site.
 

@@ -35,7 +35,13 @@ function Card({
     <div className="mb-8 md:sticky" style={{ top: 96 + i * 22, zIndex: 20 + i }}>
       <motion.article
         data-cursor="Open"
+        role="button"
+        tabIndex={0}
+        aria-label={`Open case study: ${cs.title}`}
         onClick={onOpen}
+        onKeyDown={(e) => {
+          if (e.key === "Enter" || e.key === " ") { e.preventDefault(); onOpen(); }
+        }}
         style={{ scale }}
         className="grid min-h-[24rem] origin-top cursor-pointer overflow-hidden rounded-[20px] border border-line bg-surface shadow-[0_20px_50px_-25px_rgba(10,31,68,0.4)] md:grid-cols-12"
       >
@@ -111,6 +117,16 @@ export default function CaseStudies() {
 
               <h4 className="mb-1 mt-6 font-bold text-accent">The result</h4>
               <ul className="list-disc space-y-1 pl-5">{open.result.map((r) => <li key={r}>{r}</li>)}</ul>
+                            {(open.demo || open.repo) && (
+                <div className="mt-6 flex flex-wrap gap-3 text-sm font-semibold">
+                  {open.demo && (
+                    <a href={open.demo} target="_blank" rel="noreferrer" className="rounded-[10px] border border-line px-4 py-2">Live demo ↗</a>
+                  )}
+                  {open.repo && (
+                    <a href={open.repo} target="_blank" rel="noreferrer" className="rounded-[10px] border border-line px-4 py-2">Code ↗</a>
+                  )}
+                </div>
+              )}
 
               <a
                 href="#contact"
