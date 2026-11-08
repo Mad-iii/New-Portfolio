@@ -16,8 +16,8 @@ export default function Image() {
         <div style={{ display: "flex", fontSize: 26, letterSpacing: 4, color: "#1f4fff" }}>
           AI AUTOMATION · FOR MARKETING AGENCIES
         </div>
-        <div style={{ display: "flex", fontSize: 88, lineHeight: 1.02, letterSpacing: -3 }}>
-          I build the AI systems your agency clients pay for.
+        <div style={{ display: "flex", fontSize: 76, lineHeight: 1.04, letterSpacing: -2 }}>
+          Client reports in minutes. Lead replies in seconds.
         </div>
         <div style={{ display: "flex", justifyContent: "space-between", fontSize: 30 }}>
           <span>Mahd Sadiq</span>

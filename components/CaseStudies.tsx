@@ -4,7 +4,7 @@ import { AnimatePresence, motion, useScroll, useTransform, type MotionValue } fr
 import Section from "./Section";
 import Reveal from "./Reveal";
 import { cases, type CaseStudy } from "@/lib/data";
-
+import ServiceIcon from "./ServiceIcon";
 const gridBg = {
   backgroundImage:
     "linear-gradient(#ffffff1a 1px,transparent 1px),linear-gradient(90deg,#ffffff1a 1px,transparent 1px)",
@@ -18,9 +18,10 @@ function Vis({ cs, className = "" }: { cs: CaseStudy; className?: string }) {
       style={{ background: "linear-gradient(135deg,#0a1f44,#1f4fff)" }}
     >
       <div aria-hidden className="absolute inset-0" style={gridBg} />
+      <ServiceIcon name={cs.icon} className="absolute right-6 top-6 h-16 w-16 text-white/25" />
       <span className="relative opacity-80">{cs.metric?.label}</span>
       <div className="relative text-[clamp(3rem,6vw,4.5rem)] font-bold leading-none tracking-[-0.04em]">{cs.metric?.value}</div>
-      <small className="relative opacity-80">▶ Demo video placeholder</small>
+      <small className="relative opacity-80">{cs.video ? "▶ Watch demo" : cs.tag.split(" · ")[0]}</small>
     </div>
   );
 }

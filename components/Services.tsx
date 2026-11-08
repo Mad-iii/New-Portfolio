@@ -5,6 +5,7 @@ import Section from "./Section";
 import Reveal from "./Reveal";
 import Roll from "./Roll";
 import { services } from "@/lib/data";
+import ServiceIcon from "./ServiceIcon";
 
 function TiltCard({ s }: { s: (typeof services)[number] }) {
   const ref = useRef<HTMLDivElement>(null);
@@ -42,6 +43,9 @@ function TiltCard({ s }: { s: (typeof services)[number] }) {
         }}
       />
       <div className="relative">
+        <span className="mb-5 flex h-12 w-12 items-center justify-center rounded-xl border border-line text-accent">
+          <ServiceIcon name={s.icon} className="h-6 w-6" />
+        </span>
         <h3 className="mb-3 text-2xl font-bold leading-tight tracking-tight">{s.title}</h3>
         <p className="text-muted">{s.body}</p>
         <ul className="mt-6 flex flex-wrap gap-2">

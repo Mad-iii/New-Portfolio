@@ -6,6 +6,7 @@ import Magnetic from "./Magnetic";
 import Aurora from "./Aurora";
 import Roll from "./Roll";
 import { profile } from "@/lib/data";
+import Logo from "./Logo";
 
 export default function Contact() {
   const [copied, setCopied] = useState(false);
@@ -49,7 +50,7 @@ export default function Contact() {
         </p>
 
         <footer className="flex flex-wrap justify-between gap-4 border-t border-line pt-4 text-sm text-muted">
-          <span>© 2026 {profile.name} · {profile.studio}</span>
+          <span className="flex items-center gap-2"><Logo className="h-5 w-5" />© 2026 {profile.name} · {profile.studio}</span>
           <span className="flex gap-4">
             <a href={profile.github} target="_blank" rel="noreferrer" className="hover:text-fg">GitHub</a>
             <a href={profile.linkedin} target="_blank" rel="noreferrer" className="hover:text-fg">LinkedIn</a>

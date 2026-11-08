@@ -1,5 +1,5 @@
 "use client";
-import { useEffect, useRef } from "react";
+import { Fragment, useEffect, useRef } from "react";
 import {
   animate, motion, useAnimationFrame, useMotionTemplate, useMotionValue, useReducedMotion, useSpring, useTransform,
 } from "framer-motion";
@@ -9,7 +9,7 @@ import Roll from "./Roll";
 import { dur, ease } from "@/lib/motion";
 import { marquee, profile } from "@/lib/data";
 
-const words = ["I", "build", "the", "AI", "systems", "your", "agency", "clients", "pay", "for."];
+const words = ["Client", "reports", "in", "minutes.", "Lead", "replies", "in", "seconds."];
 const sheet = ["Spend", "Conv.", "CPA", "ROAS", "$4,8?0", "212", "#REF!", "—", "4820", "2l2", "22.7", "#DIV/0!"];
 const pings = ["“Where is my weekly report?”", "New lead waiting 6h 12m", "3 messages unanswered"];
 
@@ -113,7 +113,7 @@ function Lens() {
             {[
               { k: "Spend", to: 4820, prefix: "$", dec: 0, delta: "+6.2%" },
               { k: "Conversions", to: 212, prefix: "", dec: 0, delta: "+11.0%" },
-              { k: "CPA", to: 22.74, prefix: "$", dec: 2, delta: "−4.4%" },
+              { k: "CPA", to: 22.74, prefix: "$", dec: 2, delta: "−4.3%" },
             ].map((m) => (
               <div key={m.k}>
                 <small className="block text-[11px] text-muted">{m.k}</small>
@@ -192,22 +192,25 @@ export default function Hero() {
           onPointerLeave={onLeave}
           initial="hidden" animate="show"
           variants={{ show: { transition: { staggerChildren: 0.06, delayChildren: 0.9 } } }}
-          className="max-w-[17ch] text-[clamp(2.6rem,6.4vw,5.6rem)] font-[650] leading-[1.05] tracking-[-0.03em]"
+          className="max-w-[28ch] text-[clamp(2.4rem,5.4vw,4.8rem)] font-[650] leading-[1.05] tracking-[-0.03em]"
         >
           {words.map((w, wi) => (
-            <span key={wi} className="-mb-[0.1em] inline-block overflow-hidden pb-[0.1em] align-bottom">
-              <motion.span
-                className={`inline-block ${wi >= 5 ? "text-muted" : ""}`}
-                variants={{ hidden: { y: "110%" }, show: { y: 0, transition: { duration: dur.hero, ease } } }}
-              >
-                {w.split("").map((ch, ci) => (
-                  <span key={ci} data-l className="inline-block" style={{ fontWeight: 650, transition: "font-weight .3s" }}>
-                    {ch}
-                  </span>
-                ))}
-                {"\u00A0"}
-              </motion.span>
-            </span>
+            <Fragment key={wi}>
+              <span className="-mb-[0.1em] inline-block overflow-hidden pb-[0.1em] align-bottom">
+                <motion.span
+                  className={`inline-block ${wi >= 4 ? "text-muted" : ""}`}
+                  variants={{ hidden: { y: "110%" }, show: { y: 0, transition: { duration: dur.hero, ease } } }}
+                >
+                  {w.split("").map((ch, ci) => (
+                    <span key={ci} data-l className="inline-block" style={{ fontWeight: 650, transition: "font-weight .3s" }}>
+                      {ch}
+                    </span>
+                  ))}
+                  {"\u00A0"}
+                </motion.span>
+              </span>
+              {wi === 3 && <br />}
+            </Fragment>
           ))}
         </motion.h1>
 

@@ -8,7 +8,7 @@ import { ease } from "@/lib/motion";
 const kpis = [
   { id: "conv", label: "Conversions", to: 212, prefix: "", dec: 0, delta: "+11.0% WoW" },
   { id: "spend", label: "Spend", to: 4820, prefix: "$", dec: 0, delta: "+6.2% WoW" },
-  { id: "cpa", label: "CPA", to: 22.74, prefix: "$", dec: 2, delta: "−4.4% WoW" },
+  { id: "cpa", label: "CPA", to: 22.74, prefix: "$", dec: 2, delta: "−4.3% WoW" },
   { id: "roas", label: "ROAS", to: 5.1, prefix: "", dec: 1, delta: "+8.3% WoW" },
 ];
 
@@ -71,8 +71,8 @@ export default function Trust() {
   const [clients, setClients] = useState(12);
   const [hours, setHours] = useState(2);
   const [rate, setRate] = useState(25);
-  const saved = clients * 4 * hours * 0.85;
-
+  const savedHours = Math.round(clients * 4 * hours * 0.85);
+  const value = savedHours * rate;
   useEffect(() => {
     if (!inView || hold) return;
     let k = 0;
@@ -82,8 +82,7 @@ export default function Trust() {
 
   const cur = active !== null ? sentence[active] : null;
   const activeId = cur?.id;
-  const rejected = !!cur?.bad;
-
+  
   return (
     <Section id="trust" theme="paper" label="Accuracy">
       <div className="wrap">
@@ -149,8 +148,8 @@ export default function Trust() {
               <Slider label="Team cost per hour" value={rate} onChange={setRate} min={5} max={100} step={5} shown={`$${rate}`} />
             </div>
             <div>
-              <small className="text-muted">Estimated hours saved per month (weekly reports, ~85% less manual work)</small>
-              <b className="block text-[clamp(2.4rem,5vw,4rem)] leading-none tracking-[-0.04em] tabular-nums"><Num value={saved} /></b>
+              <small className="text-muted">Estimated hours saved per month (4 weekly reports per client, ~85% less manual work)</small>
+              <b className="block text-[clamp(2.4rem,5vw,4rem)] leading-none tracking-[-0.04em] tabular-nums"><Num value={savedHours} /></b>
               <div className="my-6">
                 <small className="text-muted">Manual</small>
                 <div className="mb-4 mt-1 h-3 overflow-hidden rounded-md bg-line"><i className="block h-full w-full bg-accent" /></div>
@@ -159,7 +158,7 @@ export default function Trust() {
               </div>
               <small className="text-muted">Estimated value per month</small>
               <b className="block text-[clamp(2.4rem,5vw,4rem)] leading-none tracking-[-0.04em] tabular-nums text-ok">
-                <Num value={saved * rate} prefix="$" />
+                <Num value={value} prefix="$" />
               </b>
               <small className="text-muted">An illustrative estimate, not a quote.</small>
             </div>

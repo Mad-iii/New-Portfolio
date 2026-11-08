@@ -182,7 +182,7 @@ const shots = [
   { label: "Live dashboard", sub: "KPIs, trends, anomalies", bars: [40, 55, 48, 70, 62, 85, 90] },
   { label: "Branded PDF", sub: "Your logo, your colours", bars: [90, 30, 30, 30, 60, 30, 30] },
   { label: "Email digest", sub: "Sent every Monday", bars: [30, 50, 80, 50, 30, 50, 80] },
-  { label: "Anomaly flags", sub: "Spend spikes caught early", bars: [30, 35, 32, 95, 40, 33, 30] },
+  { label: "Anomaly flags", sub: "Spend and CTR anomalies caught early", bars: [30, 35, 32, 95, 40, 33, 30] },
   { label: "Verified summary", sub: "Plain English, checked", bars: [60, 60, 60, 60, 60, 60, 60] },
 ];
 

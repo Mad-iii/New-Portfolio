@@ -1,5 +1,5 @@
 // All content lives here. Anything in [brackets] is a placeholder to replace.
-
+import type { IconName } from "@/components/ServiceIcon";
 export const profile = {
   name: "Mahd Sadiq",
   studio: "Aghaaz",
@@ -40,7 +40,7 @@ export const stages = [
     lines: [
       "spend         $4,820    +6.2% WoW",
       "conversions      212   +11.0% WoW",
-      "cpa           $22.74    -4.4% WoW",
+      "cpa           $22.74    -4.3% WoW",
       "⚑ anomaly: Campaign B CTR -31%",
     ],
   },
@@ -77,7 +77,7 @@ export const chat = [
 
 export type CaseStudy = {
   id: string;
-  seed: string;
+  icon: IconName;
   tag: string;
   title: string;
   summary: string;
@@ -91,8 +91,8 @@ export type CaseStudy = {
 export const cases: CaseStudy[] = [
   {
     id: "lead",
-    metric: { value: "30s", label: "target first reply" },
-    seed: "dental-clinic",
+    metric: { value: "<30s", label: "first reply (demo)" },
+    icon: "lead",
     tag: "Demo project · Dental clinic",
     title: "Instant lead response and qualification",
     summary: "Leads get a reply in seconds, are scored automatically, and hot ones alert the team immediately.",
@@ -104,27 +104,27 @@ export const cases: CaseStudy[] = [
       "Instant alert for hot leads, nurture sequence for the rest",
     ],
     result: [
-      "Response time: From 24 hours to 30 seconds",
+      "First reply in seconds, under a 30 s target (demo)",
       "100% of leads logged with a score",
       "Demo environment, not live client data",
     ],
   },
   {
     id: "reporting",
-    metric: { value: "3 hrs", label: "saved / client / month (est.)" },
-    seed: "analytics-desk",
+    metric: { value: "~7 hrs", label: "saved / client / month (est.)" },
+    icon: "report",
     tag: "Demo project · Agency reporting",
     title: "Weekly client reports in minutes, not hours",
     summary: "Branded PDF, live dashboard and email, with an AI summary where every number is verified.",
     problem: "Agencies spend hours each month copying numbers from ad platforms into reports, and clients still ask what the numbers mean.",
     built: [
-      "Connectors that pull Meta, Google Ads and GA4 data into one format",
+      "Connector layer that maps Meta, Google Ads and GA4 into one format (synthetic data in the demo)",
       "A metrics engine that calculates every figure in code",
       "AI commentary checked against the data, with a template fallback",
       "Branded PDF, dashboard and email on a weekly schedule",
     ],
     result: [
-      "Report time: From 10 hours to 15 minutes",
+      "Report time: from about 2 hours to under 20 minutes (est.)",
       "Zero unverified figures in the narrative",
       "Synthetic data demo",
     ],
@@ -132,23 +132,23 @@ export const cases: CaseStudy[] = [
   {
     id: "creative",
     metric: { value: "WIP", label: "in build" },
-    seed: "studio-shoot",
+    icon: "creative",
     tag: "In progress · E-commerce",
     title: "AI ad-creative pipeline with human approval",
     summary: "Copy angles and creative variations in batches, with an approval step to protect brand quality.",
     problem: "Creative volume is the bottleneck in paid social, and raw AI output is inconsistent.",
     built: [
-      "[Placeholder: describe the pipeline once it is built]",
+      "Pipeline design: brief in, copy angles and variations out, in batches",
       "Approval queue so nothing ships unreviewed",
     ],
-    result: ["[Add outcome when complete]"],
+    result: ["In build. Live demo and code coming soon."],
   },
 ];
 
-export const services = [
-  { seed: "reply-speed", title: "Lead follow-up and qualification", body: "Instant replies, AI scoring, CRM logging and alerts, so no lead goes cold.", tags: ["Chat or form", "Scoring", "CRM sync"] },
-  { seed: "data-report", title: "Automated client reporting", body: "Branded PDFs, live dashboards and AI summaries where every number is verified.", tags: ["Meta · Google · GA4", "PDF + dashboard", "Scheduled"] },
-  { seed: "creative-lab", title: "AI creative pipelines", body: "Ad copy angles and creative variations with a human approval step for brand control.", tags: ["Copy angles", "Variations", "Approval queue"] },
+export const services: { icon: IconName; title: string; body: string; tags: string[] }[] = [
+  { icon: "lead", title: "Lead follow-up and qualification", body: "Instant replies, AI scoring, CRM logging and alerts, so no lead goes cold.", tags: ["Chat or form", "Scoring", "CRM sync"] },
+  { icon: "report", title: "Automated client reporting", body: "Branded PDFs, live dashboards and AI summaries where every number is verified.", tags: ["Meta · Google · GA4", "PDF + dashboard", "Scheduled"] },
+  { icon: "creative", title: "AI creative pipelines", body: "Ad copy angles and creative variations with a human approval step for brand control.", tags: ["Copy angles", "Variations", "Approval queue"] },
 ];
 
 export const process = [

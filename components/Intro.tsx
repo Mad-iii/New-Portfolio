@@ -2,6 +2,7 @@
 import { useEffect, useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 import { ease } from "@/lib/motion";
+import Logo from "./Logo";
 
 export default function Intro() {
   const [show, setShow] = useState(true);
@@ -28,8 +29,9 @@ export default function Intro() {
             initial={{ opacity: 0, y: 12 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.5, ease }}
-            className="text-3xl font-bold tracking-tight"
+            className="flex items-center gap-3 text-3xl font-bold tracking-tight"
           >
+            <Logo className="h-9 w-9" />
             Mahd Sadiq
           </motion.span>
         </motion.div>
