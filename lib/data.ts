@@ -50,8 +50,8 @@ export const stages = [
     lines: [
       '✓ "conversions rose 11%"      matches fact sheet',
       '✓ "CPA fell to $22.74"        matches fact sheet',
-      '✗ "ROAS of 5.1"               not in fact sheet',
-      "-> output rejected, template used",
+      '✓ "ROAS of 5.1"               matches fact sheet',
+      "-> output accepted",
     ],
   },
   {
