@@ -6,7 +6,7 @@ import {
 import Section from "./Section";
 import Reveal from "./Reveal";
 import { ease } from "@/lib/motion";
-import { chat, links, stages } from "@/lib/data";
+import { chat, links, stages } from "@/lib/automation";
 
 const tone = (l: string) =>
   l.startsWith("✓") ? "text-[#4ade9a]" : l.startsWith("✗") || l.startsWith("⚑") ? "text-[#ffb454]" : "text-[#e8eefc]";

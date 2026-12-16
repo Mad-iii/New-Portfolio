@@ -7,12 +7,13 @@ const sans = Hanken_Grotesk({ subsets: ["latin"], variable: "--font-hanken", dis
 const mono = IBM_Plex_Mono({ subsets: ["latin"], weight: ["400", "500"], variable: "--font-plex", display: "swap" });
 
 export const metadata: Metadata = {
-  title: "Mahd Sadiq | AI automation for marketing agencies",
+  metadataBase: new URL("https://mahdsadiq.vercel.app"),
+  title: "Mahd Sadiq | ML, LLM apps and automation that can be checked",
   description:
-    "I build white-label AI systems for marketing agencies: automated client reporting, lead follow-up and creative pipelines.",
+    "AI undergraduate building ML services, LLM apps and automation where numbers are computed in code and outputs are verified before they ship.",
   openGraph: {
-    title: "Mahd Sadiq | AI automation for marketing agencies",
-    description: "White-label AI systems for agencies. Reporting, lead follow-up, creative pipelines.",
+    title: "Mahd Sadiq | ML, LLM apps and automation that can be checked",
+    description: "ML services, LLM apps and automation, built so every claim has a check.",
     type: "website",
   },
 };

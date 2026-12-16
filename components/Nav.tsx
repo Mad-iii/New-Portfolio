@@ -1,5 +1,6 @@
 "use client";
 import { useEffect, useRef, useState, type ReactNode } from "react";
+import Link from "next/link";
 import {
   AnimatePresence, motion, useMotionValue, useSpring, useTransform, type MotionValue,
 } from "framer-motion";
@@ -10,6 +11,11 @@ const AT: "top" | "bottom" = "top";
 const stroke = { fill: "none", stroke: "currentColor", strokeWidth: 1.8, strokeLinecap: "round", strokeLinejoin: "round" } as const;
 
 const icons: Record<string, ReactNode> = {
+  home: (
+    <g {...stroke}>
+      <path d="M4 11l8-7 8 7" /><path d="M6 10v10h12V10" /><path d="M10 20v-6h4v6" />
+    </g>
+  ),
   demos: (
     <g {...stroke}>
       <rect x="3" y="3" width="7" height="7" rx="1.5" /><rect x="14" y="3" width="7" height="7" rx="1.5" />
@@ -50,13 +56,19 @@ const icons: Record<string, ReactNode> = {
   ),
 };
 
-type Item = { id: string; label: string; icon: string; cta?: boolean; action?: boolean; desktopOnly?: boolean };
+type Item = { id: string; label: string; icon: string; href?: string; cta?: boolean; action?: boolean; desktopOnly?: boolean };
 
-const sections: Item[] = [
+const automationSections: Item[] = [
+  { id: "home", label: "Home", icon: "home", href: "/" },
   { id: "demos", label: "Work", icon: "demos" },
   { id: "cases", label: "Case Studies", icon: "cases" },
   { id: "services", label: "Services", icon: "services" },
   { id: "process", label: "Process", icon: "process" },
+  { id: "about", label: "About", icon: "about" },
+];
+const hubSections: Item[] = [
+  { id: "work", label: "Work", icon: "demos" },
+  { id: "method", label: "Method", icon: "process" },
   { id: "about", label: "About", icon: "about" },
 ];
 const extras: Item[] = [
@@ -101,7 +113,11 @@ function Tile({
           {glyph}
         </button>
       ) : (
-        <a href={`#${item.id}`} aria-label={item.label} className={face}>{glyph}</a>
+        item.href ? (
+          <Link href={item.href} aria-label={item.label} className={face}>{glyph}</Link>
+        ) : (
+          <a href={`#${item.id}`} aria-label={item.label} className={face}>{glyph}</a>
+        )
       )}
 
       <AnimatePresence>
@@ -130,7 +146,8 @@ function Tile({
   );
 }
 
-export default function Nav() {
+export default function Nav({ variant = "automation" }: { variant?: "hub" | "automation" }) {
+  const sections = variant === "hub" ? hubSections : automationSections;
   const mouseX = useMotionValue(Infinity);
   const [active, setActive] = useState("");
 
@@ -144,7 +161,7 @@ export default function Nav() {
       if (el) obs.observe(el);
     });
     return () => obs.disconnect();
-  }, []);
+  }, [sections]);
 
   return (
     <div

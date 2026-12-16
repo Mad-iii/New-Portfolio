@@ -3,7 +3,7 @@ import { useRef } from "react";
 import { motion, useInView, useScroll, useSpring } from "framer-motion";
 import Section from "./Section";
 import Reveal from "./Reveal";
-import { process } from "@/lib/data";
+import { process } from "@/lib/automation";
 
 function Step({ i, title, body }: { i: number; title: string; body: string }) {
   const ref = useRef<HTMLLIElement>(null);

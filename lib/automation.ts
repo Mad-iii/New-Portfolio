@@ -1,15 +1,12 @@
 // All content lives here. Anything in [brackets] is a placeholder to replace.
 import type { IconName } from "@/components/ServiceIcon";
+import { site } from "./site";
+
 export const profile = {
-  name: "Mahd Sadiq",
+  ...site,
   studio: "Aghaaz",
   tagline:
     "White-label automation for marketing agencies: client reporting, lead follow-up and creative pipelines, delivered under your brand.",
-  calUrl: "https://cal.com/mahd-sadiq/15min",
-  email: "mahdsadiq180@gmail.com",
-  github: "https://github.com/Mad-iii",
-  linkedin: "https://www.linkedin.com/in/mahd-sadiq/",
-  timezone: "Pakistan (UTC+5)",
 };
 
 export const marquee = [

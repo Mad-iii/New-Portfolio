@@ -4,7 +4,7 @@ import { AnimatePresence, motion } from "framer-motion";
 import Section from "./Section";
 import Reveal from "./Reveal";
 import { ease } from "@/lib/motion";
-import { faqs, profile, stack } from "@/lib/data";
+import { faqs, profile, stack } from "@/lib/automation";
 
 export default function About() {
   const [open, setOpen] = useState<number | null>(0);

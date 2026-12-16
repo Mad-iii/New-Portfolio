@@ -5,10 +5,16 @@ import Reveal from "./Reveal";
 import Magnetic from "./Magnetic";
 import Aurora from "./Aurora";
 import Roll from "./Roll";
-import { profile } from "@/lib/data";
+import { profile } from "@/lib/automation";
 import Logo from "./Logo";
 
-export default function Contact() {
+const defaultCopy = {
+  eyebrow: "Book a call",
+  heading: "Let\u2019s put your clients\u2019 reports on autopilot.",
+  lead: "15 minutes, no pitch deck. We look at where your team loses time and decide if a pilot makes sense.",
+};
+
+export default function Contact({ text = defaultCopy }: { text?: typeof defaultCopy }) {
   const [copied, setCopied] = useState(false);
 
   function copy() {
@@ -22,12 +28,12 @@ export default function Contact() {
       <Aurora />
       <div className="wrap relative">
         <Reveal>
-          <p className="eyebrow">Book a call</p>
+          <p className="eyebrow">{text.eyebrow}</p>
           <h2 className="max-w-[15ch] text-[clamp(2.4rem,6.4vw,5.4rem)] font-bold leading-[1.05] tracking-[-0.03em]">
-            Let&rsquo;s put your clients&rsquo; reports on autopilot.
+            {text.heading}
           </h2>
           <p className="lead mb-8 mt-6">
-            15 minutes, no pitch deck. We look at where your team loses time and decide if a pilot makes sense.
+            {text.lead}
           </p>
         </Reveal>
 

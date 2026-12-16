@@ -3,7 +3,7 @@ import { useEffect, useRef, useState } from "react";
 import { AnimatePresence, motion, useScroll, useTransform, type MotionValue } from "framer-motion";
 import Section from "./Section";
 import Reveal from "./Reveal";
-import { cases, type CaseStudy } from "@/lib/data";
+import { cases, type CaseStudy } from "@/lib/automation";
 import ServiceIcon from "./ServiceIcon";
 const gridBg = {
   backgroundImage:
