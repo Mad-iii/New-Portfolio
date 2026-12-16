@@ -3,6 +3,7 @@ import { useEffect, useRef, useState } from "react";
 import { useRouter } from "next/navigation";
 import { links, profile } from "@/lib/automation";
 import { site } from "@/lib/site";
+import { domains } from "@/lib/domains";
 
 type Action = { l: string; k: string; f: () => void };
 const go = (id: string) => () => document.getElementById(id)?.scrollIntoView();
@@ -22,12 +23,10 @@ const automationActions: Action[] = [
   { l: "Back to top", k: "Action", f: () => window.scrollTo({ top: 0 }) },
 ];
 
-const hubActions = (push: (href: string) => void): Action[] => [
-  { l: "Work", k: "Go to", f: go("work") },
-  { l: "Method", k: "Go to", f: go("method") },
-  { l: "About", k: "Go to", f: go("about") },
-  { l: "Contact", k: "Go to", f: go("contact") },
-  { l: "Automation for agencies", k: "Open", f: () => push("/automation") },
+const common = (push: (href: string) => void): Action[] => [
+  ...domains
+    .filter((d) => d.status === "live")
+    .map((d) => ({ l: d.title, k: "Open", f: () => push(`/${d.slug}`) })),
   { l: "GitHub", k: "Open", f: () => window.open(site.github) },
   { l: "LinkedIn", k: "Open", f: () => window.open(site.linkedin) },
   { l: "Aghaaz", k: "Open", f: () => window.open(site.aghaazUrl) },
@@ -36,11 +35,29 @@ const hubActions = (push: (href: string) => void): Action[] => [
   { l: "Back to top", k: "Action", f: () => window.scrollTo({ top: 0 }) },
 ];
 
-export default function Palette({ variant = "automation" }: { variant?: "hub" | "automation" }) {
+const hubActions = (push: (href: string) => void): Action[] => [
+  { l: "Work", k: "Go to", f: go("work") },
+  { l: "Method", k: "Go to", f: go("method") },
+  { l: "About", k: "Go to", f: go("about") },
+  { l: "Contact", k: "Go to", f: go("contact") },
+  ...common(push),
+];
+
+const domainActions = (push: (href: string) => void): Action[] => [
+  { l: "Home", k: "Open", f: () => push("/") },
+  { l: "Contact", k: "Go to", f: go("contact") },
+  ...common(push),
+];
+
+export default function Palette({ variant = "automation" }: { variant?: "hub" | "automation" | "domain" }) {
   const router = useRouter();
-  const actions = variant === "hub"
-    ? hubActions((h) => router.push(h))
-    : [{ l: "Home", k: "Open", f: () => router.push("/") }, ...automationActions];
+  const push = (h: string) => router.push(h);
+  const actions =
+    variant === "hub"
+      ? hubActions(push)
+      : variant === "domain"
+        ? domainActions(push)
+        : [{ l: "Home", k: "Open", f: () => push("/") }, ...automationActions];
   const ref = useRef<HTMLDialogElement>(null);
   const [q, setQ] = useState("");
   const [sel, setSel] = useState(0);
