@@ -7,7 +7,7 @@ import Magnetic from "./Magnetic";
 import Section from "./Section";
 import Roll from "./Roll";
 import { dur, ease } from "@/lib/motion";
-import { marquee, profile } from "@/lib/data";
+import { marquee, profile } from "@/lib/automation";
 
 const words = ["Client", "reports", "in", "minutes.", "Lead", "replies", "in", "seconds."];
 const sheet = ["Spend", "Conv.", "CPA", "ROAS", "$4,8?0", "212", "#REF!", "—", "4820", "2l2", "22.7", "#DIV/0!"];

@@ -1,11 +1,13 @@
 "use client";
 import { useEffect, useRef, useState } from "react";
-import { links, profile } from "@/lib/data";
+import { useRouter } from "next/navigation";
+import { links, profile } from "@/lib/automation";
+import { site } from "@/lib/site";
 
 type Action = { l: string; k: string; f: () => void };
 const go = (id: string) => () => document.getElementById(id)?.scrollIntoView();
 
-const actions: Action[] = [
+const automationActions: Action[] = [
   { l: "Work", k: "Go to", f: go("demos") },
   { l: "Lead follow-up", k: "Go to", f: go("lead") },
   { l: "Accuracy and savings calculator", k: "Go to", f: go("trust") },
@@ -20,7 +22,25 @@ const actions: Action[] = [
   { l: "Back to top", k: "Action", f: () => window.scrollTo({ top: 0 }) },
 ];
 
-export default function Palette() {
+const hubActions = (push: (href: string) => void): Action[] => [
+  { l: "Work", k: "Go to", f: go("work") },
+  { l: "Method", k: "Go to", f: go("method") },
+  { l: "About", k: "Go to", f: go("about") },
+  { l: "Contact", k: "Go to", f: go("contact") },
+  { l: "Automation for agencies", k: "Open", f: () => push("/automation") },
+  { l: "GitHub", k: "Open", f: () => window.open(site.github) },
+  { l: "LinkedIn", k: "Open", f: () => window.open(site.linkedin) },
+  { l: "Aghaaz", k: "Open", f: () => window.open(site.aghaazUrl) },
+  { l: "Book a 15-minute call", k: "Action", f: () => window.open(site.calUrl) },
+  { l: "Copy email", k: "Action", f: () => { navigator.clipboard?.writeText(site.email).catch(() => {}); } },
+  { l: "Back to top", k: "Action", f: () => window.scrollTo({ top: 0 }) },
+];
+
+export default function Palette({ variant = "automation" }: { variant?: "hub" | "automation" }) {
+  const router = useRouter();
+  const actions = variant === "hub"
+    ? hubActions((h) => router.push(h))
+    : [{ l: "Home", k: "Open", f: () => router.push("/") }, ...automationActions];
   const ref = useRef<HTMLDialogElement>(null);
   const [q, setQ] = useState("");
   const [sel, setSel] = useState(0);

@@ -1,13 +1,13 @@
 import Section from "./Section";
 
-const phrases = ["Client reporting", "Lead follow-up", "Creative pipelines", "Verified AI"];
+const defaultPhrases = ["Client reporting", "Lead follow-up", "Creative pipelines", "Verified AI"];
 
-export default function Proof() {
+export default function Proof({ phrases = defaultPhrases, bold = "Verified AI" }: { phrases?: string[]; bold?: string }) {
   const group = (k: string) => (
     <div key={k} aria-hidden={k === "b"} className="flex shrink-0 items-center gap-12 pr-12">
       {phrases.map((p) => (
         <span key={p} className="flex items-center gap-12">
-          <span className={p === "Verified AI" ? "font-bold" : ""}>{p}</span>
+          <span className={p === bold ? "font-bold" : ""}>{p}</span>
           <span>·</span>
         </span>
       ))}

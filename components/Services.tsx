@@ -4,7 +4,7 @@ import { motion, useMotionValue, useSpring, useTransform } from "framer-motion";
 import Section from "./Section";
 import Reveal from "./Reveal";
 import Roll from "./Roll";
-import { services } from "@/lib/data";
+import { services } from "@/lib/automation";
 import ServiceIcon from "./ServiceIcon";
 
 function TiltCard({ s }: { s: (typeof services)[number] }) {
