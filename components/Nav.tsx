@@ -11,6 +11,11 @@ const AT: "top" | "bottom" = "top";
 const stroke = { fill: "none", stroke: "currentColor", strokeWidth: 1.8, strokeLinecap: "round", strokeLinejoin: "round" } as const;
 
 const icons: Record<string, ReactNode> = {
+  back: (
+    <g {...stroke}>
+      <path d="M19 12H5" /><path d="M11 6l-6 6 6 6" />
+    </g>
+  ),
   home: (
     <g {...stroke}>
       <path d="M4 11l8-7 8 7" /><path d="M6 10v10h12V10" /><path d="M10 20v-6h4v6" />
@@ -56,9 +61,9 @@ const icons: Record<string, ReactNode> = {
   ),
 };
 
-type Item = { id: string; label: string; icon: string; href?: string; cta?: boolean; action?: boolean; desktopOnly?: boolean };
+export type NavItem = { id: string; label: string; icon: string; href?: string; cta?: boolean; action?: boolean; desktopOnly?: boolean };
 
-const automationSections: Item[] = [
+const automationSections: NavItem[] = [
   { id: "home", label: "Home", icon: "home", href: "/" },
   { id: "demos", label: "Work", icon: "demos" },
   { id: "cases", label: "Case Studies", icon: "cases" },
@@ -66,19 +71,19 @@ const automationSections: Item[] = [
   { id: "process", label: "Process", icon: "process" },
   { id: "about", label: "About", icon: "about" },
 ];
-const hubSections: Item[] = [
+const hubSections: NavItem[] = [
   { id: "work", label: "Work", icon: "demos" },
   { id: "method", label: "Method", icon: "process" },
   { id: "about", label: "About", icon: "about" },
 ];
-const extras: Item[] = [
+const extras: NavItem[] = [
   { id: "palette", label: "Search  ⌘K", icon: "search", action: true, desktopOnly: true },
   { id: "contact", label: "Book a call", icon: "contact", cta: true },
 ];
 
 function Tile({
   item, mouseX, active,
-}: { item: Item; mouseX: MotionValue<number>; active: boolean }) {
+}: { item: NavItem; mouseX: MotionValue<number>; active: boolean }) {
   const ref = useRef<HTMLDivElement>(null);
   const [hover, setHover] = useState(false);
 
@@ -146,8 +151,8 @@ function Tile({
   );
 }
 
-export default function Nav({ variant = "automation" }: { variant?: "hub" | "automation" }) {
-  const sections = variant === "hub" ? hubSections : automationSections;
+export default function Nav({ variant = "automation", items }: { variant?: "hub" | "automation"; items?: NavItem[] }) {
+  const sections = items ?? (variant === "hub" ? hubSections : automationSections);
   const mouseX = useMotionValue(Infinity);
   const [active, setActive] = useState("");
 

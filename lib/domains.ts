@@ -20,7 +20,7 @@ export const domains: Domain[] = [
     pitch: "Models with a baseline, a held-out test set and a reproducible pipeline, served behind an API.",
     audience: "Hiring and research",
     theme: "ink",
-    status: "soon",
+    status: "live",
   },
   {
     slug: "automation",
@@ -38,7 +38,7 @@ export const domains: Domain[] = [
     pitch: "Retrieval, agents and assistants whose answers cite their source.",
     audience: "Teams building with LLMs",
     theme: "mist",
-    status: "soon",
+    status: "live",
   },
   {
     slug: "web",
