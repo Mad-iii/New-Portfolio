@@ -35,7 +35,7 @@ export const projects: Project[] = [
     featured: true,
     proof: { value: "97.5%", label: "malignant recall on the held-out test set (39 of 40, 95% CI 87% to 99.6%)" },
     checkedBy: "Held-out test set, a recall gate that fails the training run, and a CI job that retrains and compares metrics",
-    links: { repo: "https://github.com/Mad-iii/Breast-Cancer-Triage-Service/tree/improve/evaluation-tests-docs" },
+    links: { repo: "https://github.com/Mad-iii/Breast-Cancer-Triage-Service" },
     study: {
       kicker: "Tabular classification · scikit-learn · FastAPI · DVC · Docker",
       problem:
@@ -91,7 +91,7 @@ curl localhost:8000/model/info`,
     summary: "Classical text models with confidence intervals, compared against a few-shot LLM on Urdu written in Latin script.",
     proof: { value: "0.676", label: "macro F1 on the full test set (95% CI 0.655 to 0.697), up from 0.655" },
     checkedBy: "Bootstrap confidence intervals and a paired comparison, so a gap between models is called noise when it is",
-    links: { repo: "https://github.com/Mad-iii/Roman-Urdu-Text-Classifier/tree/improve/evaluation-tests-docs" },
+    links: { repo: "https://github.com/Mad-iii/Roman-Urdu-Text-Classifier" },
     study: {
       kicker: "Text classification · scikit-learn · few-shot LLM · low-resource language",
       problem:
@@ -159,7 +159,7 @@ pytest`,
     featured: true,
     proof: { value: "Checked", label: "every [n] citation is verified against the excerpts the model was shown" },
     checkedBy: "Citations are checked in code, and answers without a valid one are flagged unverified",
-    links: { repo: "https://github.com/Mad-iii/rag-chatbot/tree/improve/grounding-eval-tests" },
+    links: { repo: "https://github.com/Mad-iii/rag-chatbot" },
     study: {
       kicker: "Retrieval-augmented generation · FastAPI · ChromaDB · Groq",
       problem:
