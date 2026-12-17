@@ -218,15 +218,104 @@ python eval/run_eval.py`,
     proof: { value: "25 tests", label: "cover the label alignment, scaling, training and the API. The dashboard now shows accuracy next to a majority-class baseline and the sample size" },
     checkedBy: "Validation accuracy is reported against an always-guess-the-majority baseline, on the latest 20% of windows, with the window count shown",
     links: { repo: "https://github.com/Mad-iii/market-prediction-system" },
+    study: {
+      kicker: "Time series · PyTorch LSTM · FastAPI · DVC · MLflow",
+      problem:
+        "Predict whether the next hourly bar of the S&P 500 closes higher, from the last 24 hours of prices and the tone of news headlines. This is a learning project on a very small dataset, not a trading system, and nothing here claims it predicts the market.",
+      data: [
+        "Hourly S&P 500 bars for about one month from Yahoo Finance, and news headlines from an RSS feed scored positive, negative or neutral with VADER.",
+        "Headlines are counted per hour and joined to the price bars, giving nine features per hour: open, high, low, close, volume, three sentiment counts and a sentiment score.",
+        "After the join the dataset is a few hundred rows at most, so the validation set (the latest 20% of windows) is a few dozen windows.",
+      ],
+      approach: [
+        "Each sample is a window of 24 hourly rows. Its label is whether the next trading bar closed higher than the window's last bar.",
+        "Features are standardised with the mean and spread of the training windows only. The scaler is saved next to the model and applied by the API.",
+        "An LSTM, a GRU and a plain RNN are trained with the same seed and logged to MLflow. The LSTM is the one the API serves.",
+        "The API validates its input (24 rows of 9 finite numbers, otherwise a 422), and reports confidence in the direction it names plus the probability of up.",
+        "The dashboard shows validation accuracy next to the accuracy of always guessing the commonest direction, and the number of windows measured.",
+        "The pipeline stages are wired in DVC (ingest, sentiment, timeseries, train, evaluate) and in a daily GitHub Actions run that keeps the results as an artifact. 25 tests run on synthetic data.",
+      ],
+      table: {
+        caption: "Synthetic data with a planted pattern, 5 seeds, same model and training. This shows the mechanism, not market performance.",
+        cols: ["LSTM input", "Mean validation accuracy", "Per seed"],
+        rows: [
+          ["Raw features (volume in the millions)", "0.46", "0.46, 0.52, 0.39, 0.50, 0.43"],
+          ["Standardised features (served)", "0.70", "0.75, 0.77, 0.62, 0.62, 0.73"],
+        ],
+        highlight: 1,
+      },
+      findings: [
+        "The project's earlier version wrote a hard-coded F1 and accuracy of 1.0 to its metrics file, and the dashboard showed them as results. Training now writes the real validation numbers.",
+        "The training label pointed one bar further ahead than the API claimed, and the label was computed after the join with news, so on gaps it meant the next hour that had news. Both are fixed and tested, including the last bar, which used to be labelled down by accident.",
+        "Without scaling, the volume column swamps the others and the model stays at chance on the synthetic check, while the standardised one learns the planted pattern.",
+        "Training crashed when the last batch held a single row, and logging the model to MLflow failed on current MLflow versions. Both are fixed.",
+      ],
+      limits: [
+        "The pipeline has not been run here on real market data, so there is no real accuracy figure. The numbers above come from synthetic data and say nothing about markets.",
+        "With a few dozen validation windows, differences of ten points are within noise, and the 24-hour windows overlap the training period at the split.",
+        "Prices enter as raw levels rather than returns, which limits how well the model can generalise to a new price range.",
+        "The Reddit and Twitter scrapers are in the repo but are not part of the pipeline.",
+      ],
+      reproduce: `pip install -r requirements-api.txt
+PYTHONPATH=. python -m src.ingestion.run_all && python -m src.sentiment.run
+python -m src.timeseries.run && python -m src.models.run_train
+uvicorn src.api.main:app
+PYTHONPATH=. pytest`,
+      stack: ["Python", "PyTorch", "pandas", "scikit-learn", "FastAPI", "MLflow", "DVC", "Docker", "GitHub Actions"],
+    },
   },
   {
     slug: "mlops-pipeline",
     domain: "ml",
     title: "MLflow training pipeline",
-    summary: "Twelve random-forest and gradient-boosting candidates compared by cross-validation, logged to MLflow, with the best registered behind a test gate.",
+    summary: "Twelve random-forest and gradient-boosting candidates compared by cross-validation, every run logged to MLflow, the best registered as the champion.",
     proof: { value: "33 s to 18 s", label: "for a full training run, with identical scores (best cross-validated macro-F1 0.979)" },
-    checkedBy: "A model gate in CI, and the same best score before and after the speed-up",
+    checkedBy: "A CI test that fails on low F1 or slow predictions, and the same best score before and after the speed-up",
     links: { repo: "https://github.com/Mad-iii/mlops-pipeline" },
+    study: {
+      kicker: "Model selection · scikit-learn · MLflow · pytest · GitHub Actions",
+      problem:
+        "Compare a fixed set of candidate models the same way every time, keep a record of every run, and register the best one so it can be found later. The wine dataset is a small public benchmark, so the interest here is the pipeline and its speed, not the model.",
+      data: [
+        "scikit-learn wine dataset: 178 rows, 13 numeric features, 3 classes.",
+        "Stratified 80/20 split with a fixed seed, 142 training and 36 test rows. The seed lives in one config file that the split and every model read.",
+        "The data is checked before use: no missing values and exactly 13 features.",
+      ],
+      approach: [
+        "Twelve candidates: random forests (100, 200, 300 trees, with and without a depth limit) and gradient boosting (100, 150, 200 trees, two learning rates).",
+        "Each is scored by 5-fold stratified cross-validation on macro F1. The best is refit, scored once on the test rows and registered in the MLflow registry with the alias champion.",
+        "Every run logs its parameters, metrics, model signature and an input example.",
+        "A CI test requires a fixed candidate to reach macro F1 of 0.88 and predict within 30 ms (best of five calls, so a busy machine does not fail it). Further tests check the config file and the data checks.",
+      ],
+      table: {
+        caption: "One full run on 2 CPU cores. Scores are identical before and after because only the logging changed.",
+        cols: ["", "Before", "After"],
+        rows: [
+          ["Full training run, 12 candidates", "33 s", "17.7 s"],
+          ["Time to log one model to MLflow", "1.4 to 1.8 s", "0.06 s"],
+          ["Best cross-validated macro F1", "0.9789", "0.9789"],
+          ["Test macro F1 (36 rows)", "1.0", "1.0"],
+        ],
+        highlight: 1,
+      },
+      findings: [
+        "Profiling showed about half the run was MLflow working out the model's package requirements by re-importing it in a subprocess. Giving it the versions directly removed that and left every score unchanged.",
+        "Running cross-validation in parallel made it slower for forests this small (0.3 s serial against 1.1 s parallel), so it was left serial.",
+        "A fresh install of the pinned requirements failed on a newer SQLAlchemy that MLflow 2.17 cannot use. Pinning it below 2.1 fixed the install.",
+        "The config file had committed merge-conflict markers and was read by nothing. It is now valid and read by the code.",
+        "A scaled logistic regression scored about the same as the best forest (cross-validated F1 0.980), so adding it would not have changed the outcome and it was left out.",
+      ],
+      limits: [
+        "The test set is 36 rows and scores 1.0, so it cannot tell the top candidates apart. The cross-validated score is the more informative figure.",
+        "The 17.7 s figure is one run on this machine, and the 33 s figure was measured the same way before the change.",
+        "The GitHub Actions workflow has not been run yet.",
+      ],
+      reproduce: `python3.11 -m venv .venv && . .venv/bin/activate
+pip install -r requirements.txt
+make train        # trains, logs to MLflow, registers the champion
+make test`,
+      stack: ["Python", "scikit-learn", "MLflow", "pandas", "pytest", "GitHub Actions"],
+    },
   },
   {
     slug: "ann-object-detection",
@@ -236,6 +325,50 @@ python eval/run_eval.py`,
     proof: { value: "About 6x", label: "faster per frame at the default setting (91 to 15.5 ms on 2 CPU cores), measured on one synthetic test clip" },
     checkedBy: "Box overlap against running the detector on every frame of the same clip, before and after",
     links: { repo: "https://github.com/Mad-iii/ANN-Object-Detection" },
+    study: {
+      kicker: "Computer vision · YOLOv8 · DeepSORT · PyTorch · OpenCV",
+      problem:
+        "Detect and track people and objects in video or from a webcam on a CPU, and keep the same ID on the same object. A detector is too slow to run on every frame on a laptop, so it runs on a fraction of frames and the tracker has to fill the gaps.",
+      data: [
+        "No training data: the project uses the pretrained YOLOv8 detector and DeepSORT's pretrained appearance network.",
+        "Tested on a 200-frame, 1000 by 720 clip built from real photos panned at constant speed, with about three people or objects per frame. The reference for accuracy is the detector run on every frame of that clip.",
+      ],
+      approach: [
+        "YOLO runs on every tenth frame by default. DeepSORT is stepped once per detector run.",
+        "On the frames in between, each box is moved forward with the tracker's own velocity estimate. Nothing heavy is recomputed.",
+        "Before, the same cached detections were fed to the tracker on every frame. That ran the appearance network every frame, pinned each track to its last detection so boxes stood still and then jumped, and let a single false detection become a track after three frames.",
+        "A track must now be seen in two detector runs before its box is drawn, and the lost-track limit is converted from frames to runs.",
+        "The box logic lives in a module that needs no PyTorch, with unit tests and a CI job that runs them.",
+      ],
+      table: {
+        caption: "2 CPU cores, YOLOv8n, default settings (detect every 10th frame). Accuracy is measured against running the detector on every frame, after a 40-frame warm-up.",
+        cols: ["", "Before", "After"],
+        rows: [
+          ["Time per frame", "91 ms", "15.5 ms"],
+          ["Box overlap (IoU) with per-frame detections, detector frames", "0.75", "0.92"],
+          ["Box overlap (IoU), frames between detector runs", "0.72", "0.80"],
+          ["Drawn boxes that match a real detection", "63%", "76%"],
+          ["Separate IDs for the same objects (fewer is better)", "8", "6"],
+        ],
+        highlight: 0,
+      },
+      findings: [
+        "Nearly all the time was the appearance network re-running on every frame. Running the tracker only when the detector runs cut the per-frame cost about sixfold. With the detector on every frame there is nothing to save, and the time is unchanged (about 155 ms).",
+        "With current PyTorch the tracker crashed at startup, because its bundled weights use an old file format that PyTorch now refuses to load by default. This is fixed for that one trusted file only.",
+        "Box colours changed on every run because Python randomises string hashes. They are now fixed per class, and labels at the top edge of the frame stay on screen.",
+        "A simpler fix, stepping only the motion model on skipped frames, fails: DeepSORT drops any new track that is not matched on the very next step, so no track ever confirms. That is why the tracker is stepped once per detector run instead.",
+      ],
+      limits: [
+        "One synthetic clip with constant-speed motion, which suits extrapolation. Expect a smaller accuracy gain on erratic motion. The speed-up does not depend on the motion.",
+        "The accuracy figures come from a test harness that reproduces the algorithm. The final program itself was timed end to end but its boxes were only inspected by eye.",
+        "A new object's box now appears about ten frames after it enters, one detector run later than before.",
+        "CPU only, 2 cores. YOLOv8s takes 171 ms per detector run against 61 ms for YOLOv8n; GPU speeds were not measured. Identity switches were counted by the number of IDs, not a tracking benchmark.",
+      ],
+      reproduce: `pip install -r requirements.txt
+python main.py --source video.mp4 --save   # --skip 0 detects every frame
+pip install numpy pytest && python -m pytest`,
+      stack: ["Python", "PyTorch", "Ultralytics YOLOv8", "DeepSORT", "OpenCV", "pytest", "GitHub Actions"],
+    },
   },
   {
     slug: "weekly-model-comparison",
@@ -245,6 +378,45 @@ python eval/run_eval.py`,
     proof: { value: "0.998", label: "ROC AUC for the winning logistic regression, against 0.995 for the random forest, on 143 test rows. The gap is a few patients" },
     checkedBy: "Tests on the split, the saved models and the DAG wiring",
     links: { repo: "https://github.com/Mad-iii/Weekly_model_comparison" },
+    study: {
+      kicker: "Orchestration · Apache Airflow · scikit-learn · Astro",
+      problem:
+        "Run a repeatable weekly comparison of a simple model against a stronger one and report which scores better. The dataset is a public benchmark, so the value here is the structure of the pipeline, not the models.",
+      data: [
+        "scikit-learn breast cancer dataset: 569 rows, 30 features, binary label.",
+        "Stratified 75/25 split with seed 42: 426 training and 143 test rows. The split is made once and saved, and both models read the same files.",
+      ],
+      approach: [
+        "Four Airflow tasks: preprocess, train the baseline, train the candidate, evaluate. The two training tasks run in parallel and both feed the evaluation.",
+        "Baseline: standard scaling and logistic regression. Candidate: a random forest with 200 trees.",
+        "The evaluation scores both on accuracy, precision, recall, F1 and ROC AUC, picks the winner by ROC AUC, and returns the scores so they show up as the task's output in the Airflow UI, not only in the log.",
+        "Tests check the split, that the saved models sit next to it, the scores and the winner, that the result can be stored, and the DAG's wiring. A CI workflow runs them.",
+      ],
+      table: {
+        caption: "143 test rows, seed 42.",
+        cols: ["Model", "Accuracy", "Precision", "Recall", "F1", "ROC AUC"],
+        rows: [
+          ["Baseline: logistic regression", "0.986", "0.989", "0.989", "0.989", "0.998"],
+          ["Candidate: random forest", "0.958", "0.957", "0.978", "0.967", "0.995"],
+        ],
+        highlight: 0,
+      },
+      findings: [
+        "The simpler model wins on every metric. On 143 rows the gap in accuracy is about four patients, so this is no evidence that the forest is better, and not proof that it is worse.",
+        "The whole comparison runs in well under a second, so the schedule, not the compute, is the cost of this pipeline.",
+        "The pipeline used to print its result and return nothing. It now returns the winner and all scores.",
+      ],
+      limits: [
+        "The data never changes, so every weekly run gives the same answer. The pipeline shows how a scheduled comparison is built, not a result that moves over time.",
+        "Models are not saved or registered after the comparison, and nothing alerts on a change of winner.",
+        "No confidence intervals on the scores.",
+        "The pipeline functions were run and tested directly. The DAG itself was not run in an Airflow instance here, and its wiring test only runs where Airflow is installed.",
+      ],
+      reproduce: `astro dev start          # UI at http://localhost:8080
+pip install -r requirements.txt pytest
+python -m pytest`,
+      stack: ["Python", "Apache Airflow", "Astro", "scikit-learn", "pytest", "GitHub Actions"],
+    },
   },
 ];
 
