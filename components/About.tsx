@@ -20,7 +20,7 @@ export default function About() {
         <div>
           <Reveal>
             <p className="lead">
-              I am {profile.name}, a final-year BSAI student and the founder of {profile.studio}, a marketing agency.
+              I am {profile.name}, a final-year BSAI student and the founder of {profile.studio}, a digital agency covering web, design, video, ads and AI automation.
               I know what agencies sell, what clients ask for and where margins disappear.
             </p>
             <p className="lead mt-4">

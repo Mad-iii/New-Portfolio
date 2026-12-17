@@ -6,7 +6,7 @@ import { site } from "@/lib/site";
 const skills = ["Python", "Machine learning", "DVC", "FastAPI", "Docker", "pandas", "LLM APIs", "Next.js", "TypeScript"];
 
 const facts = [
-  { k: "Studying", v: "BS Artificial Intelligence, FAST-NUCES Chiniot-Faisalabad (2023–2028)" },
+  { k: "Studying", v: "BS Artificial Intelligence, FAST-NUCES Chiniot-Faisalabad (2023–2027)" },
   { k: "Based in", v: "Faisalabad, Pakistan" },
   { k: "Founder", v: "Aghaaz, since June 2026" },
   { k: "Open to", v: "AI/ML internships and automation projects" },
