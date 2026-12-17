@@ -85,6 +85,19 @@ h1, h2, h3 { text-wrap: balance; }
 }
 .outline-fill:hover { background-size: 100% 100%; }
 
+/* Same outlined text, filled left to right by --fill (0 to 1), which scroll sets from JS. */
+.scroll-fill {
+  --fill: 0;
+  -webkit-text-stroke: 1.5px var(--fg);
+  color: transparent;
+  background: linear-gradient(var(--accent), var(--accent)) no-repeat 0 0 / calc(var(--fill) * 100%) 100%;
+  -webkit-background-clip: text; background-clip: text;
+  transition: background-size .15s linear;
+  /* Room for descenders (the tail of the q) and the last stroke, so the fill covers the whole glyph. */
+  padding: 0 .06em .2em 0;
+  margin-bottom: calc(1rem - .2em);
+}
+
 /* ---------- AURORA ---------- */
 @keyframes drift { to { transform: translate(14%, 12%) scale(1.2); } }
 .aurora { position: absolute; inset: 0; overflow: hidden; pointer-events: none; }

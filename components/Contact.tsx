@@ -7,6 +7,7 @@ import Aurora from "./Aurora";
 import Roll from "./Roll";
 import { profile } from "@/lib/automation";
 import Logo from "./Logo";
+import ScrollFillText from "./ScrollFillText";
 
 const defaultCopy = {
   eyebrow: "Book a call",
@@ -51,9 +52,9 @@ export default function Contact({ text = defaultCopy }: { text?: typeof defaultC
           </button>
         </div>
 
-        <p aria-hidden className="outline-fill mb-4 mt-16 select-none whitespace-nowrap text-[15vw] font-extrabold leading-[0.9] tracking-[-0.05em]">
+        <ScrollFillText className="mt-16 w-max select-none whitespace-nowrap text-[15vw] font-extrabold leading-[0.9] tracking-[-0.05em]">
           Mahd Sadiq
-        </p>
+        </ScrollFillText>
 
         <footer className="flex flex-wrap justify-between gap-4 border-t border-line pt-4 text-sm text-muted">
           <span className="flex items-center gap-2"><Logo className="h-5 w-5" />© 2026 {profile.name} · {profile.studio}</span>
