@@ -13,8 +13,10 @@ const contactCopy = {
 };
 
 // Shared frame for every domain and case-study page.
-export default function Shell({ items, children }: { items: NavItem[]; children: React.ReactNode }) {
-  return (
+export default function Shell({
+  items, children, contact = contactCopy,
+}: { items: NavItem[]; children: React.ReactNode; contact?: typeof contactCopy }) {
+    return (
     <>
       <ThemeController />
       <Cursor />
@@ -24,7 +26,7 @@ export default function Shell({ items, children }: { items: NavItem[]; children:
       <Palette variant="domain" />
       <main>
         {children}
-        <Contact text={contactCopy} />
+        <Contact text={contact} />
       </main>
     </>
   );
