@@ -47,7 +47,7 @@ export const domains: Domain[] = [
     pitch: "Booking, ticketing and admin portals built for real events and real brands.",
     audience: "Businesses",
     theme: "paper",
-    status: "soon",
+    status: "live",
   },
   {
     slug: "crm",

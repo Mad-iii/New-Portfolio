@@ -21,7 +21,7 @@ export const metadata: Metadata = {
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
     <html lang="en" className={`${sans.variable} ${mono.variable}`}>
-      <body data-theme="paper" className="bg-bg font-sans text-fg antialiased">
+      <body data-theme="paper" suppressHydrationWarning className="bg-bg font-sans text-fg antialiased">
         <Providers>{children}</Providers>
       </body>
     </html>

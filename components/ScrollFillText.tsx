@@ -4,6 +4,10 @@ import { useEffect, useRef } from "react";
 // Outlined text that fills with the accent colour, left to right, as you scroll.
 // It starts when the text first enters the screen and is fully filled when the page bottoms out,
 // so it is always complete at the very end whatever the screen size.
+//
+// The outline is drawn by an SVG filter (grow the glyphs, subtract the glyphs) instead of
+// -webkit-text-stroke. Text stroke outlines every overlapping contour of a variable font separately,
+// which left stray lines inside letters like M and a. The filter works on the merged shape.
 export default function ScrollFillText({ children, className = "" }: { children: React.ReactNode; className?: string }) {
   const ref = useRef<HTMLParagraphElement>(null);
 
@@ -33,8 +37,17 @@ export default function ScrollFillText({ children, className = "" }: { children:
   }, []);
 
   return (
-    <p ref={ref} aria-hidden className={`scroll-fill ${className}`}>
-      {children}
-    </p>
+    <>
+      <svg width="0" height="0" aria-hidden focusable="false" style={{ position: "absolute" }}>
+        <filter id="scroll-fill-outline" x="-3%" y="-8%" width="106%" height="116%" colorInterpolationFilters="sRGB">
+          <feMorphology in="SourceGraphic" operator="dilate" radius="1.25" result="grown" />
+          <feComposite in="grown" in2="SourceAlpha" operator="out" />
+        </filter>
+      </svg>
+      <p ref={ref} aria-hidden className={`scroll-fill ${className}`}>
+        <span className="scroll-fill__line">{children}</span>
+        <span className="scroll-fill__fill">{children}</span>
+      </p>
+    </>
   );
 }

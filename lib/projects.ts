@@ -418,6 +418,16 @@ python -m pytest`,
       stack: ["Python", "Apache Airflow", "Astro", "scikit-learn", "pytest", "GitHub Actions"],
     },
   },
+    {
+    slug: "faisalabadtimes",
+    domain: "web",
+    title: "FaisalabadTimes event ticketing",
+    summary: "Ticket sales, an admin portal and a gate scanner login, with QR tickets sent by email.",
+    featured: true,
+    proof: { value: "3 apps", label: "client site, admin portal and API, deployed separately" },
+    checkedBy: "Three separate deployments, each in its own folder of the repo",
+    links: { page: "/web", demo: "https://www.faisalabadtimes.co/", repo: "https://github.com/Mad-iii/eventflow" },
+  },
 ];
 
 export const flagshipOf = (domain: DomainSlug) =>

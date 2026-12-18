@@ -10,7 +10,7 @@ import type { NavItem } from "@/components/Nav";
 
 
 // Bespoke pages (like /automation) live in their own folders and take priority over this template.
-const templated = () => domains.filter((d) => d.status === "live" && d.slug !== "automation");
+const templated = () => domains.filter((d) => d.status === "live" && d.slug !== "automation" && d.slug !== "web");
 
 export function generateStaticParams() {
   return templated().map((d) => ({ domain: d.slug }));
