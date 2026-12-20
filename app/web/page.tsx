@@ -51,6 +51,7 @@ export default function WebPage() {
         <Section theme="paper" pad={false}><Ticker items={ticker} /></Section>
         <Statement
           eyebrow="The idea"
+          label="Idea"
           text="A website should do the job the business does by hand: take the booking, the order or the ticket."
         />
         <Matcher projects={webProjects} />

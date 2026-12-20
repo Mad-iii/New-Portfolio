@@ -9,6 +9,7 @@ export type Domain = {
   pitch: string;
   audience: string;
   theme: "paper" | "navy" | "mist" | "ink";
+  cardTheme?: "azure"; // hub card colour, when it should differ from the page theme
   status: "live" | "soon";
 };
 
@@ -47,6 +48,7 @@ export const domains: Domain[] = [
     pitch: "Booking, ticketing and admin portals built for real events and real brands.",
     audience: "Businesses",
     theme: "paper",
+    cardTheme: "azure",
     status: "live",
   },
   {

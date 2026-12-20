@@ -32,7 +32,7 @@ export const webProjects: WebProject[] = [
     fact: { value: "Static", label: "multi-page site, no backend to maintain" },
     stack: ["HTML", "CSS", "JavaScript"],
     demo: "https://truckinway.vercel.app/",
-    repo: "https://github.com/Mad-iii/TruckinWay",
+    // repo is private on GitHub, so no Code link until it is made public: https://github.com/Mad-iii/TruckinWay
   },
   {
     slug: "toss8",
@@ -86,7 +86,7 @@ export const webProjects: WebProject[] = [
     fact: { value: "Own brand", label: "designed and built for my own agency" },
     stack: ["Next.js"],
     demo: "https://aghaaz.agency",
-    repo: "https://github.com/Mad-iii/Aghaaz-Portfolio",
+    // repo is private on GitHub, so no Code link until it is made public: https://github.com/Mad-iii/Aghaaz-Portfolio
   },
 ];
 

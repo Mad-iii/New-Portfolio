@@ -52,6 +52,7 @@ export default function MlPage() {
         <Section theme="ink" pad={false}><Ticker items={facts} /></Section>
         <Statement
           eyebrow="The standard"
+          label="Standard"
           text="A model that scores well is not a model you can trust. I report the baseline, the interval and what the numbers do not show."
         />
         <Threshold />

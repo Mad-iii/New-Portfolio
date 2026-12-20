@@ -11,7 +11,9 @@ function Card({ d }: { d: Domain }) {
   const flagship = flagshipOf(d.slug);
   const live = d.status === "live";
   const repo = flagship?.links.repo;
-  const dark = d.theme === "navy" || d.theme === "ink";
+  const theme = d.cardTheme ?? d.theme;
+  const azure = theme === "azure";
+  const dark = theme === "navy" || theme === "ink" || azure;
 
   const body = (
     <>
@@ -46,25 +48,25 @@ function Card({ d }: { d: Domain }) {
   );
 
   const cls = `group flex h-full min-h-[19rem] flex-col justify-between rounded-[20px] border border-line p-6 transition duration-300 ${
-    dark ? "bg-bg" : "bg-surface"
+    azure ? "bg-gradient-to-br from-[#2f5cff] to-[#0f35c8]" : dark ? "bg-bg" : "bg-surface"
   } ${live || repo ? "hover:-translate-y-1 hover:border-accent hover:shadow-2xl" : "opacity-80"}`;
 
   if (live) {
     return (
-      <Link href={domainHref(d)} data-theme={d.theme} data-cursor="Open" className={`${cls} text-fg`}>
+      <Link href={domainHref(d)} data-theme={theme} data-cursor="Open" className={`${cls} text-fg`}>
         {body}
       </Link>
     );
   }
   if (repo) {
     return (
-      <a href={repo} target="_blank" rel="noreferrer" data-theme={d.theme} data-cursor="Code" className={`${cls} text-fg`}>
+      <a href={repo} target="_blank" rel="noreferrer" data-theme={theme} data-cursor="Code" className={`${cls} text-fg`}>
         {body}
       </a>
     );
   }
   return (
-    <div data-theme={d.theme} className={`${cls} text-fg`}>
+    <div data-theme={theme} className={`${cls} text-fg`}>
       {body}
     </div>
   );

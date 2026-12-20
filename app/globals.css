@@ -36,6 +36,7 @@
 [data-theme="paper"] { --bg:#f4f5f7; --surface:#ffffff; --fg:#0a1f44; --muted:#55627a; --line:#d5d9e2; --accent:#1f4fff; --accent-fg:#ffffff; }
 [data-theme="navy"]  { --bg:#0a1f44; --surface:#12295a; --fg:#eef2fb; --muted:#9fb0d0; --line:#27407a; --accent:#7aa5ff; --accent-fg:#0a1f44; }
 [data-theme="mist"]  { --bg:#e4eaf6; --surface:#ffffff; --fg:#0a1f44; --muted:#4f5d78; --line:#c3cde2; --accent:#1f4fff; --accent-fg:#ffffff; }
+[data-theme="azure"] { --bg:#1f4fff; --surface:#2f5cff; --fg:#ffffff; --muted:#d3deff; --line:#6f8fff; --accent:#ffffff; --accent-fg:#1f4fff; }
 [data-theme="ink"]   { --bg:#070d1a; --surface:#0f1830; --fg:#e9eefa; --muted:#8d9bb8; --line:#1e2c4d; --accent:#6b9bff; --accent-fg:#070d1a; }
 
 /* ---------- BASE ---------- */

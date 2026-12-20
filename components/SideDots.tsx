@@ -5,6 +5,15 @@ type Dot = { id: string; label: string };
 
 const GAP = 30; // px between dots
 
+// Document-relative top from layout offsets. Unlike getBoundingClientRect this ignores transforms,
+// so the Depth effect (which scales sections as they leave the screen) cannot skew the measurement.
+const docTop = (el: HTMLElement) => {
+  let y = 0;
+  let e: HTMLElement | null = el;
+  while (e) { y += e.offsetTop; e = e.offsetParent as HTMLElement | null; }
+  return y;
+};
+
 // A vertical rail on the right: one dot per labelled section, a line that fills continuously as
 // you scroll, dots that fill once passed, and the current section's name shown beside its dot.
 export default function SideDots() {
@@ -21,7 +30,7 @@ export default function SideDots() {
     const measure = () => {
       const els = Array.from(document.querySelectorAll<HTMLElement>("section[id][data-label]"));
       ids = els.map((e) => ({ id: e.id, label: e.dataset.label ?? e.id }));
-      tops = els.map((e) => e.getBoundingClientRect().top + window.scrollY);
+      tops = els.map(docTop);
       setDots((prev) =>
         prev.length === ids.length && prev.every((d, i) => d.id === ids[i].id) ? prev : ids
       );
@@ -42,7 +51,7 @@ export default function SideDots() {
       const frac = Math.min(1, Math.max(0, (y - tops[i]) / Math.max(1, end - tops[i])));
       const pos = atEnd ? n - 1 : n > 1 ? Math.min(n - 1, i + (i === n - 1 ? 0 : frac)) : 0;
       const cur = atEnd ? n - 1 : i;
-      if (fillRef.current) fillRef.current.style.height = `${pos * GAP}px`;
+      if (fillRef.current) fillRef.current.style.transform = `translateX(-50%) scaleY(${n > 1 ? Math.min(1, pos / (n - 1)) : 0})`;
       setActive((a) => (a === cur ? a : cur));
       setShowTop(window.scrollY > 800);
     };
@@ -77,8 +86,8 @@ export default function SideDots() {
           <div
             ref={fillRef}
             aria-hidden
-            className="absolute left-1/2 top-0 w-0.5 -translate-x-1/2 rounded-full bg-accent"
-            style={{ height: 0, transition: "height .12s linear" }}
+            className="absolute left-1/2 top-0 w-0.5 origin-top rounded-full bg-accent will-change-transform"
+            style={{ height, transform: "translateX(-50%) scaleY(0)" }}
           />
           {dots.map((d, i) => {
             const passed = i < active;
@@ -93,10 +102,11 @@ export default function SideDots() {
                 style={{ top: i * GAP }}
               >
                 <span
-                  className="block rounded-full transition-all duration-200"
+                  className="block rounded-full transition-[transform,background-color,border-color,box-shadow] duration-200"
                   style={{
-                    width: current ? 12 : 8,
-                    height: current ? 12 : 8,
+                    width: 12,
+                    height: 12,
+                    transform: `scale(${current ? 1 : 0.667})`,
                     background: passed || current ? "var(--accent)" : "var(--bg)",
                     border: `2px solid ${passed || current ? "var(--accent)" : track}`,
                     boxShadow: current ? "0 0 0 4px color-mix(in srgb, var(--accent) 22%, transparent)" : "none",

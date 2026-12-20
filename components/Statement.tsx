@@ -11,13 +11,13 @@ function Word({ word, range, progress }: { word: string; range: [number, number]
   return <motion.span style={{ opacity }}>{word} </motion.span>;
 }
 
-export default function Statement({ text = defaultText, eyebrow = "The problem" }: { text?: string; eyebrow?: string }) {
+export default function Statement({ text = defaultText, eyebrow = "The problem", label = "Problem" }: { text?: string; eyebrow?: string; label?: string }) {
   const ref = useRef<HTMLParagraphElement>(null);
   const { scrollYProgress } = useScroll({ target: ref, offset: ["start 0.85", "end 0.5"] });
   const words = text.split(" ");
 
   return (
-    <Section theme="navy" id="statement" label="Problem">
+    <Section theme="navy" id="statement" label={label}>
       <div className="wrap">
         <p className="eyebrow">{eyebrow}</p>
         <p
