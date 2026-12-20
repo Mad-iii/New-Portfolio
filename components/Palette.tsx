@@ -1,4 +1,5 @@
 "use client";
+import { visibleById } from "@/lib/dom";
 import { useEffect, useRef, useState } from "react";
 import { useRouter } from "next/navigation";
 import { links, profile } from "@/lib/automation";
@@ -6,7 +7,7 @@ import { site } from "@/lib/site";
 import { domains } from "@/lib/domains";
 
 type Action = { l: string; k: string; f: () => void };
-const go = (id: string) => () => document.getElementById(id)?.scrollIntoView();
+const go = (id: string) => () => visibleById(id)?.scrollIntoView();
 
 const automationActions: Action[] = [
   { l: "Work", k: "Go to", f: go("demos") },

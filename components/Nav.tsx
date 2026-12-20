@@ -1,4 +1,5 @@
 "use client";
+import { visibleById } from "@/lib/dom";
 import { useEffect, useRef, useState, type ReactNode } from "react";
 import Link from "next/link";
 import {
@@ -162,7 +163,7 @@ export default function Nav({ variant = "automation", items }: { variant?: "hub"
       { rootMargin: "-45% 0px -50% 0px" }
     );
     [...sections, ...extras].forEach(({ id }) => {
-      const el = document.getElementById(id);
+      const el = visibleById(id);
       if (el) obs.observe(el);
     });
     return () => obs.disconnect();

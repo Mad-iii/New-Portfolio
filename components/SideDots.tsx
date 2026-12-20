@@ -1,5 +1,6 @@
 "use client";
 import { useEffect, useRef, useState } from "react";
+import { visible } from "@/lib/dom";
 
 type Dot = { id: string; label: string };
 
@@ -28,7 +29,7 @@ export default function SideDots() {
     let raf = 0;
 
     const measure = () => {
-      const els = Array.from(document.querySelectorAll<HTMLElement>("section[id][data-label]"));
+      const els = visible<HTMLElement>("section[id][data-label]");
       ids = els.map((e) => ({ id: e.id, label: e.dataset.label ?? e.id }));
       tops = els.map(docTop);
       setDots((prev) =>
@@ -62,6 +63,7 @@ export default function SideDots() {
     remeasure();
     window.addEventListener("scroll", schedule, { passive: true });
     window.addEventListener("resize", remeasure);
+    window.addEventListener("pageshow", remeasure);
     // Layout can shift after fonts, images and reveals settle, so re-measure a few times.
     const timers = [400, 1200, 3000].map((t) => window.setTimeout(remeasure, t));
     const ro = new ResizeObserver(remeasure);
@@ -69,6 +71,7 @@ export default function SideDots() {
     return () => {
       window.removeEventListener("scroll", schedule);
       window.removeEventListener("resize", remeasure);
+      window.removeEventListener("pageshow", remeasure);
       timers.forEach(clearTimeout);
       ro.disconnect();
       if (raf) cancelAnimationFrame(raf);

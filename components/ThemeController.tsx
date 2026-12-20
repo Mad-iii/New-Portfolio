@@ -1,5 +1,6 @@
 "use client";
 import { useEffect } from "react";
+import { visible } from "@/lib/dom";
 
 const colors: Record<string, string> = {
   paper: "#f4f5f7", navy: "#0a1f44", mist: "#e4eaf6", ink: "#070d1a",
@@ -7,7 +8,6 @@ const colors: Record<string, string> = {
 
 export default function ThemeController() {
   useEffect(() => {
-    const sections = Array.from(document.querySelectorAll<HTMLElement>("[data-section-theme]"));
     let raf = 0;
 
     let meta = document.querySelector<HTMLMetaElement>('meta[name="theme-color"]');
@@ -19,6 +19,7 @@ export default function ThemeController() {
 
     const pick = () => {
       raf = 0;
+      const sections = visible<HTMLElement>("[data-section-theme]");
       const line = window.innerHeight * 0.5;
       let current = sections[0];
       for (const el of sections) {
