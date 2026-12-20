@@ -5,7 +5,6 @@ import Depth from "@/components/Depth";
 import Statement from "@/components/Statement";
 import Ticker from "@/components/Ticker";
 import Section from "@/components/Section";
-import Reveal from "@/components/Reveal";
 import MlHero from "@/components/ml/MlHero";
 import Threshold from "@/components/ml/Threshold";
 import Intervals from "@/components/ml/Intervals";
