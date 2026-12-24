@@ -2,9 +2,21 @@
 
 White-label AI automation for marketing agencies: client reporting, lead follow-up and creative pipelines, delivered under the agency's brand.
 
-**Live:** https://newportfolio-chi-nine.vercel.app
+**Live:** https://mahdsadiq.vercel.app
 
-## What's on the site
+## Site map
+
+```mermaid
+flowchart TD
+    H[Hub] --> A[Automation<br/>the agency page]
+    H --> M[Machine learning]
+    H --> W[Web]
+    H --> D[Other areas]
+    D --> C[Case studies]
+    L[lib/<br/>all content] -.-> H
+```
+
+## What's on the automation page
 
 - **Hero:** a before/after lens contrasting a manual spreadsheet workflow with the automated system.
 - **Demos:** a scroll-driven walkthrough of the client-reporting pipeline, an animated lead-qualification chat, and a gallery of the five deliverables a client receives.
@@ -45,7 +57,7 @@ No backend, no CMS, no environment variables.
 ```
 app/          layout, page, icon.svg, Open Graph image, global CSS and themes
 components/   one file per section, plus shared UI (Nav, Palette, Cursor, Logo, ServiceIcon, ...)
-lib/          data.ts (all content), motion.ts (easing and durations), useMedia.ts
+lib/          site.ts, domains.ts, projects.ts, automation.ts, web.ts (content), plus motion and media helpers
 ```
 
 ## Getting started
@@ -68,7 +80,7 @@ Open http://localhost:3000.
 
 ## Editing content
 
-Everything lives in `lib/data.ts`: profile, links, pipeline stages, demo chat, case studies, services, process, FAQs and stack. Case studies and services pick an icon from `components/ServiceIcon.tsx` (`"lead"`, `"report"` or `"creative"`). Colors for the four themes are defined in `app/globals.css`.
+Areas of work are in `lib/domains.ts` and projects in `lib/projects.ts`. The automation page (profile, links, demo chat, case studies, services, FAQs) is in `lib/automation.ts`, and the web page is in `lib/web.ts`. Case studies and services pick an icon from `components/ServiceIcon.tsx` (`"lead"`, `"report"` or `"creative"`). Colors for the four themes are defined in `app/globals.css`.
 
 ## Deploy
 
@@ -79,3 +91,7 @@ Deployed on Vercel. Push to the main branch and Vercel builds it.
 Mahd Sadiq · [mahdsadiq180@gmail.com](mailto:mahdsadiq180@gmail.com) · [LinkedIn](https://www.linkedin.com/in/mahd-sadiq/) · [Book a 15-minute call](https://cal.com/mahd-sadiq/15min)
 
 © 2026 Mahd Sadiq · Aghaaz
+
+## License
+
+MIT. See [LICENSE](LICENSE).
