@@ -25,6 +25,7 @@ const automationActions: Action[] = [
 ];
 
 const common = (push: (href: string) => void): Action[] => [
+  { l: "AI and automation overview", k: "Open", f: () => push("/ai-automation") },
   ...domains
     .filter((d) => d.status === "live")
     .map((d) => ({ l: d.title, k: "Open", f: () => push(`/${d.slug}`) })),

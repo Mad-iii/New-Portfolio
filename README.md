@@ -9,6 +9,7 @@ White-label AI automation for marketing agencies: client reporting, lead follow-
 ```mermaid
 flowchart TD
     H[Hub] --> A[Automation<br/>the agency page]
+    H --> S[AI and automation<br/>one-page overview to share]
     H --> M[Machine learning]
     H --> W[Web]
     H --> D[Other areas]
@@ -41,7 +42,7 @@ hours saved / month = round(clients × 4 reports × hours per report × 0.85)
 value / month       = hours saved × team cost per hour
 ```
 
-The 85% is the assumed reduction in manual work. At the defaults (12 clients, 2 h, $25) that is 82 hours and $2,050. Per client, 2 h × 4 × 0.85 = 6.8 h, shown as "~7 hrs" on the reporting case study. All figures are estimates, not quotes.
+The 85% is the assumed reduction in manual work. At the defaults (12 clients, 0.75 h, $25) that is 31 hours and $775. Per client, 0.75 h × 4 × 0.85 = 2.55 h, shown as "~2.5 hrs" on the reporting case study. The 45 minutes per report matches the client-reporting-automation README. All figures are estimates, not quotes.
 
 ## Stack
 

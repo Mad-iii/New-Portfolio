@@ -113,7 +113,7 @@ export const cases: CaseStudy[] = [
   },
   {
     id: "reporting",
-    metric: { value: "~7 hrs", label: "saved / client / month (est.)" },
+    metric: { value: "~2.5 hrs", label: "saved / client / month (est.)" },
     icon: "report",
     demo: links.reportDemo,
     repo: links.reportRepo,
@@ -128,7 +128,7 @@ export const cases: CaseStudy[] = [
       "Branded PDF, dashboard and email on a weekly schedule",
     ],
     result: [
-      "Report time: from about 2 hours to under 20 minutes (est.)",
+      "Per report: from about 45 minutes to a 5-minute review (est.)",
       "Zero unverified figures in the narrative",
       "Synthetic data demo",
     ],

@@ -78,6 +78,16 @@ export default async function DomainPage({ params }: { params: Promise<{ domain:
                           Read the case study →
                         </Link>
                       )}
+                      {p.links.demo && (
+                        <a
+                          href={p.links.demo}
+                          target="_blank"
+                          rel="noreferrer"
+                          className="rounded-[10px] border border-line px-5 py-3 font-semibold transition hover:border-accent hover:text-accent"
+                        >
+                          Live demo ↗
+                        </a>
+                      )}
                       {p.links.repo && (
                         <a
                           href={p.links.repo}

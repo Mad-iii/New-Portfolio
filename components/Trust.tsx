@@ -69,7 +69,7 @@ export default function Trust() {
   const [hold, setHold] = useState(false);
 
   const [clients, setClients] = useState(12);
-  const [hours, setHours] = useState(2);
+  const [hours, setHours] = useState(0.75);
   const [rate, setRate] = useState(25);
   const savedHours = Math.round(clients * 4 * hours * 0.85);
   const value = savedHours * rate;
@@ -144,7 +144,7 @@ export default function Trust() {
               <p className="eyebrow">Estimate your savings</p>
               <h3 className="text-[1.8rem] font-bold leading-tight tracking-tight">What would automated reporting give back?</h3>
               <Slider label="Clients" value={clients} onChange={setClients} min={1} max={50} step={1} shown={String(clients)} />
-              <Slider label="Hours per manual report" value={hours} onChange={setHours} min={0.5} max={6} step={0.5} shown={`${hours} h`} />
+              <Slider label="Hours per manual report" value={hours} onChange={setHours} min={0.25} max={6} step={0.25} shown={`${hours} h`} />
               <Slider label="Team cost per hour" value={rate} onChange={setRate} min={5} max={100} step={5} shown={`$${rate}`} />
             </div>
             <div>

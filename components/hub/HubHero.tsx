@@ -110,10 +110,10 @@ export default function HubHero() {
               </a>
             </Magnetic>
             <Link
-              href="/automation"
+              href="/ai-automation"
               className="rounded-[10px] border border-line px-6 py-3.5 font-semibold transition hover:border-accent hover:text-accent"
             >
-              Running an agency? Automation →
+              AI and automation work →
             </Link>
           </motion.div>
         </div>
