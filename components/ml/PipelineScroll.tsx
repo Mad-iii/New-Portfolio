@@ -1,8 +1,10 @@
 "use client";
-import { useRef, useState } from "react";
-import { AnimatePresence, motion, useMotionValueEvent, useScroll, useSpring } from "framer-motion";
+import type { CSSProperties } from "react";
+import { AnimatePresence, motion } from "framer-motion";
 import Section from "../Section";
+import NextStep from "../NextStep";
 import { ease } from "@/lib/motion";
+import { useSteps } from "@/lib/useSteps";
 
 // Values are from the breast-cancer case study. The log layout is illustrative.
 const stages = [
@@ -37,30 +39,16 @@ const tone = (l: string) =>
   l.startsWith("✓") ? "text-[#4ade9a]" : l.startsWith("✗") ? "text-[#ffb454]" : l.startsWith("→") || l.startsWith("$") ? "text-[#8fb4ff]" : "text-[#e8eefc]";
 
 export default function PipelineScroll() {
-  const ref = useRef<HTMLDivElement>(null);
-  const [active, setActive] = useState(0);
-  const { scrollYProgress } = useScroll({ target: ref, offset: ["start start", "end end"] });
-  const bar = useSpring(scrollYProgress, { stiffness: 120, damping: 30 });
-
-  useMotionValueEvent(scrollYProgress, "change", (v) =>
-    setActive(Math.min(stages.length - 1, Math.max(0, Math.floor(v * stages.length))))
-  );
+  const { ref, active, go, bar } = useSteps(stages.length);
   const stage = stages[active];
-
-  function jump(i: number) {
-    const el = ref.current;
-    if (!el) return;
-    const top = el.getBoundingClientRect().top + window.scrollY;
-    window.scrollTo({ top: top + ((el.offsetHeight - window.innerHeight) * (i + 0.5)) / stages.length, behavior: "smooth" });
-  }
 
   return (
     <Section id="pipeline" theme="navy" label="Pipeline" pad={false}>
-      <div ref={ref} className="relative" style={{ height: `${stages.length * 80 + 60}vh` }}>
-        <div className="sticky top-0 flex h-[100svh] items-center overflow-hidden pt-12">
+      <div ref={ref} className="relative roomy:h-[var(--steps-h)]" style={{ "--steps-h": `${stages.length * 80 + 60}vh` } as CSSProperties}>
+        <div className="flex items-center py-20 roomy:sticky roomy:top-0 roomy:h-[100svh] roomy:overflow-hidden roomy:pb-0 roomy:pt-12">
           <div className="wrap grid w-full items-center gap-10 lg:grid-cols-12">
             <div className="lg:col-span-5">
-              <p className="eyebrow">Scroll · From data to a served model</p>
+              <p className="eyebrow">Walkthrough · From data to a served model</p>
               <h2 className="text-[clamp(1.8rem,3.4vw,2.8rem)] font-bold leading-[1.05] tracking-[-0.03em]">
                 What happens before a model is allowed to ship.
               </h2>
@@ -68,7 +56,7 @@ export default function PipelineScroll() {
                 {stages.map((s, i) => (
                   <button
                     key={s.title}
-                    onClick={() => jump(i)}
+                    onClick={() => go(i)}
                     className={`h-9 flex-1 rounded-lg border text-xs ${i === active ? "border-accent bg-accent font-semibold text-accent-fg" : "border-line text-muted"}`}
                   >
                     {s.title}
@@ -86,6 +74,7 @@ export default function PipelineScroll() {
                   {stage.body}
                 </motion.p>
               </AnimatePresence>
+              <NextStep active={active} count={stages.length} go={go} />
             </div>
 
             <div className="lg:col-span-7">

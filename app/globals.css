@@ -1,5 +1,9 @@
 @import "tailwindcss";
 
+/* roomy: the scroll-driven walkthroughs fit on one screen (see lib/useSteps.ts). fine: a real mouse. */
+@custom-variant roomy (@media (min-width: 64rem) and (min-height: 34rem));
+@custom-variant fine (@media (hover: hover) and (pointer: fine));
+
 @theme inline {
   --color-bg: var(--bg);
   --color-surface: var(--surface);

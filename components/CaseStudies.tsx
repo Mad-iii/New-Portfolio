@@ -98,7 +98,7 @@ export default function CaseStudies() {
               role="dialog" aria-modal="true" aria-label={open.title}
               initial={{ y: 40, opacity: 0 }} animate={{ y: 0, opacity: 1 }} exit={{ y: 40, opacity: 0 }}
               transition={{ duration: 0.4, ease: [0.22, 1, 0.36, 1] }}
-              className="relative max-h-[88vh] w-full max-w-2xl overflow-y-auto rounded-t-[18px] border border-line bg-bg p-6 text-fg sm:rounded-[18px] sm:p-8"
+              className="relative max-h-[88svh] overscroll-contain w-full max-w-2xl overflow-y-auto rounded-t-[18px] border border-line bg-bg p-6 text-fg sm:rounded-[18px] sm:p-8"
             >
               <button
                 onClick={() => setOpen(null)}

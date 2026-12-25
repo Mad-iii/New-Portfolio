@@ -37,7 +37,7 @@ export default function About() {
                 className="group relative rounded-[10px] border border-line bg-surface px-4 py-3 text-[15px] outline-none transition hover:border-accent focus:border-accent"
               >
                 {s.name}
-                <small className="pointer-events-none absolute bottom-[calc(100%+6px)] left-0 z-[var(--z-sticky)] whitespace-nowrap rounded-md bg-fg px-2.5 py-1 text-bg opacity-0 transition group-hover:opacity-100 group-focus:opacity-100">
+                <small className="block text-muted fine:pointer-events-none fine:absolute fine:bottom-[calc(100%+6px)] fine:left-0 fine:z-[var(--z-sticky)] fine:whitespace-nowrap fine:rounded-md fine:bg-fg fine:px-2.5 fine:py-1 fine:text-bg fine:opacity-0 fine:transition fine:group-hover:opacity-100 fine:group-focus:opacity-100">
                   {s.note}
                 </small>
               </li>

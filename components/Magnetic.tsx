@@ -15,7 +15,7 @@ export default function Magnetic({ children, strength = 0.35 }: { children: Reac
       style={{ x, y }}
       className="inline-block"
       onPointerMove={(e) => {
-        if (!ref.current) return;
+        if (!ref.current || e.pointerType !== "mouse") return;
         const r = ref.current.getBoundingClientRect();
         mx.set((e.clientX - (r.left + r.width / 2)) * strength);
         my.set((e.clientY - (r.top + r.height / 2)) * strength);

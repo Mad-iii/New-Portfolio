@@ -16,7 +16,7 @@ function TiltCard({ s }: { s: (typeof services)[number] }) {
 
   function onMove(e: React.PointerEvent) {
     const el = ref.current;
-    if (!el) return;
+    if (!el || e.pointerType !== "mouse") return;
     const r = el.getBoundingClientRect();
     const px = (e.clientX - r.left) / r.width;
     const py = (e.clientY - r.top) / r.height;

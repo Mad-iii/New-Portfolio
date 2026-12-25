@@ -33,6 +33,7 @@ function Lens() {
   const size = useRef({ w: 0, h: 0 });
   const radius = useRef(150);
   const active = useRef(false);
+  const resume = useRef<ReturnType<typeof setTimeout> | undefined>(undefined);
   const ready = useRef(false);
 
   const x = useSpring(0, { stiffness: 140, damping: 22, mass: 0.6 });
@@ -54,7 +55,7 @@ function Lens() {
     const ro = new ResizeObserver(() => { measure(); if (ready.current) r.set(radius.current); });
     ro.observe(el);
     const t = setTimeout(() => { ready.current = true; r.set(radius.current); }, 1700);
-    return () => { clearTimeout(t); ro.disconnect(); };
+    return () => { clearTimeout(t); clearTimeout(resume.current); ro.disconnect(); };
   }, [x, y, r]);
 
   useAnimationFrame((t) => {
@@ -66,11 +67,17 @@ function Lens() {
 
   function move(e: React.PointerEvent<HTMLDivElement>) {
     const b = e.currentTarget.getBoundingClientRect();
+    clearTimeout(resume.current);
     active.current = true;
     x.set(e.clientX - b.left);
     y.set(e.clientY - b.top);
   }
-  function leave() { active.current = false; }
+  // After a touch the lens stays put for a moment, so the reader can see what it uncovered.
+  function leave(e: React.PointerEvent) {
+    clearTimeout(resume.current);
+    if (e.pointerType === "mouse") active.current = false;
+    else resume.current = setTimeout(() => { active.current = false; }, 2500);
+  }
 
   return (
     <div
@@ -80,13 +87,13 @@ function Lens() {
       onPointerDown={move}
       onPointerLeave={leave}
       onPointerCancel={leave}
-      onPointerUp={(e) => { if (e.pointerType !== "mouse") leave(); }}
+      onPointerUp={(e) => { if (e.pointerType !== "mouse") leave(e); }}
       className="relative isolate h-[clamp(21rem,42vw,29rem)] w-full touch-pan-y select-none overflow-hidden rounded-[18px] border border-line shadow-[0_30px_60px_-30px_rgba(10,31,68,0.35)]"
     >
       {/* BEFORE */}
       <div className="absolute inset-0 bg-[#dfe1e6] p-4 text-[#2b3340]" style={{ filter: "saturate(.5)" }}>
         <span className="text-[13px] font-semibold opacity-80">Before: the manual way</span>
-        <div className="absolute left-[4%] top-[17%] w-[min(52%,22rem)] -rotate-[1.5deg] rounded-lg border border-black/15 bg-white/70 p-2 font-mono text-[11px]">
+        <div className="absolute left-[4%] top-[14%] w-[88%] sm:top-[17%] sm:w-[min(52%,22rem)] -rotate-[1.5deg] rounded-lg border border-black/15 bg-white/70 p-2 font-mono text-[11px]">
           <b className="font-medium">reports_FINAL_v7.xlsx</b>
           <div className="mt-1 grid grid-cols-4 gap-px">
             {sheet.map((c, i) => (
@@ -94,7 +101,7 @@ function Lens() {
             ))}
           </div>
         </div>
-        <div className="absolute right-[4%] top-[15%] w-[min(44%,15rem)] space-y-2">
+        <div className="absolute left-[4%] right-[4%] top-[52%] space-y-2 sm:left-auto sm:top-[15%] sm:w-[min(44%,15rem)]">
           {pings.map((p) => (
             <div key={p} className="rounded-[10px] border border-black/15 bg-white/70 px-3 py-2 text-[13px]">{p}</div>
           ))}
@@ -108,7 +115,7 @@ function Lens() {
       <motion.div data-theme="navy" style={{ clipPath: clip }} className="absolute inset-0 bg-bg p-4 text-fg">
         <span className="text-[13px] font-semibold text-accent">After: the automated system</span>
 
-        <div className="absolute left-[4%] top-[17%] w-[min(52%,22rem)] rounded-xl border border-line bg-surface p-3">
+        <div className="absolute left-[4%] top-[14%] w-[92%] rounded-xl sm:top-[17%] sm:w-[min(52%,22rem)] border border-line bg-surface p-3">
           <small className="font-mono text-[11px] text-muted">Weekly report · Oct 12–18</small>
           <div className="mt-2 grid grid-cols-3 gap-2">
             {[
@@ -129,7 +136,7 @@ function Lens() {
 
         <motion.div
           aria-hidden
-          className="absolute left-[30%] top-[63%] rounded-md border-2 border-ok px-3 py-0.5 font-bold text-ok"
+          className="absolute left-[4%] top-[87%] sm:left-[30%] sm:top-[63%] rounded-md border-2 border-ok px-3 py-0.5 font-bold text-ok"
           initial={{ opacity: 0, scale: 2 }}
           animate={{ opacity: [0, 1, 1, 0], scale: [2, 1, 1, 1] }}
           transition={{ duration: 5, times: [0, 0.08, 0.88, 1], repeat: Infinity, ease: "easeOut", delay: 1.8 }}
@@ -137,7 +144,7 @@ function Lens() {
           ✓ Verified
         </motion.div>
 
-        <div className="absolute right-[4%] top-[15%] w-[min(44%,15rem)] space-y-2">
+        <div className="absolute left-[4%] right-[4%] top-[52%] space-y-2 sm:left-auto sm:top-[15%] sm:w-[min(44%,15rem)]">
           <div className="rounded-[10px] border border-line bg-surface px-3 py-2 text-[13px]">
             <b className="text-accent">Hot lead · score 86</b><br />Replied in 12s, team alerted
           </div>
@@ -249,7 +256,7 @@ export default function Hero() {
           <Lens />
           <div className="mt-3 flex flex-wrap justify-between gap-4 text-sm text-muted">
             <span>{profile.studio} · Final-year BSAI · {profile.timezone}</span>
-            <span>Move or drag across the panel to see the difference</span>
+            <span><span className="hidden fine:inline">Move</span><span className="fine:hidden">Drag sideways</span> across the panel to see the difference</span>
           </div>
           <ul className="mt-9 flex flex-wrap gap-x-6 gap-y-2 font-mono text-[13px] text-muted">
             {marquee.map((m) => <li key={m}>{m}</li>)}

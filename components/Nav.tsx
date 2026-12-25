@@ -1,5 +1,6 @@
 "use client";
 import { visibleById } from "@/lib/dom";
+import { useMedia } from "@/lib/useMedia";
 import { useEffect, useRef, useState, type ReactNode } from "react";
 import Link from "next/link";
 import {
@@ -88,6 +89,7 @@ function Tile({
 }: { item: NavItem; mouseX: MotionValue<number>; active: boolean }) {
   const ref = useRef<HTMLDivElement>(null);
   const [hover, setHover] = useState(false);
+  const mouse = useMedia("(hover: hover) and (pointer: fine)");
 
   const distance = useTransform(mouseX, (v) => {
     const b = ref.current?.getBoundingClientRect();
@@ -106,10 +108,10 @@ function Tile({
   return (
     <motion.div
       ref={ref}
-      style={{ width }}
-      onPointerEnter={() => setHover(true)}
+      style={mouse ? { width } : undefined}
+      onPointerEnter={(e) => setHover(e.pointerType === "mouse")}
       onPointerLeave={() => setHover(false)}
-      className={`relative aspect-square ${item.desktopOnly ? "hidden sm:block" : ""}`}
+      className={`relative aspect-square w-[clamp(32px,10.6vw,44px)] ${item.desktopOnly ? "hidden sm:block" : ""}`}
     >
       {item.action ? (
         <button
@@ -178,7 +180,7 @@ export default function Nav({ variant = "automation", items }: { variant?: "hub"
     >
       <nav
         aria-label="Primary"
-        onPointerMove={(e) => mouseX.set(e.clientX)}
+        onPointerMove={(e) => { if (e.pointerType === "mouse") mouseX.set(e.clientX); }}
         onPointerLeave={() => mouseX.set(Infinity)}
         className={`pointer-events-auto flex gap-1.5 rounded-[1.6rem] border border-line bg-bg/60 px-2.5 shadow-2xl backdrop-blur-2xl backdrop-saturate-150 sm:gap-2 ${
           AT === "top" ? "items-start pb-3.5 pt-2.5" : "items-end pb-3 pt-2.5"

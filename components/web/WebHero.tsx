@@ -17,18 +17,21 @@ const host = (u?: string) => (u ? new URL(u).hostname.replace(/^www\./, "") : ""
 
 function Preview({ url, title }: { url: string; title: string }) {
   const box = useRef<HTMLDivElement>(null);
-  const [scale, setScale] = useState(0.5);
+  const [w, setW] = useState(640);
+  // Narrow screens preview the phone layout, so the text stays readable.
+  const [vw, vh] = w < 520 ? [390, 600] : [1280, 800];
+  const scale = w / vw;
   useEffect(() => {
     const el = box.current;
     if (!el) return;
-    const ro = new ResizeObserver(() => setScale(el.clientWidth / 1280));
+    const ro = new ResizeObserver(() => setW(el.clientWidth));
     ro.observe(el);
-    setScale(el.clientWidth / 1280);
+    setW(el.clientWidth);
     return () => ro.disconnect();
   }, []);
   return (
     <div>
-      <div ref={box} className="relative w-full overflow-hidden rounded-[12px] border border-line bg-bg" style={{ height: 800 * scale }}>
+      <div ref={box} className="relative w-full overflow-hidden rounded-[12px] border border-line bg-bg" style={{ height: vh * scale }}>
         <iframe
           src={url}
           title={`${title} live preview`}
@@ -36,7 +39,7 @@ function Preview({ url, title }: { url: string; title: string }) {
           referrerPolicy="no-referrer"
           sandbox="allow-scripts allow-same-origin"
           className="absolute left-0 top-0 origin-top-left border-0"
-          style={{ width: 1280, height: 800, transform: `scale(${scale})` }}
+          style={{ width: vw, height: vh, transform: `scale(${scale})` }}
         />
       </div>
       <p className="mt-2 text-xs text-muted">If this stays blank, the site blocks previews. Use Live site to open it.</p>

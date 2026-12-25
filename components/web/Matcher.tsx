@@ -58,6 +58,11 @@ export default function Matcher({ projects }: { projects: WebProject[] }) {
               })}
             </div>
             {on.length > 0 && (
+              <a href="#matches" className="mr-5 mt-5 inline-block rounded-[10px] bg-accent px-4 py-2.5 text-[15px] font-semibold text-accent-fg lg:hidden">
+                See {matches.length} {matches.length === 1 ? "match" : "matches"} ↓
+              </a>
+            )}
+            {on.length > 0 && (
               <button onClick={() => setOn([])} className="mt-5 font-mono text-xs text-muted underline underline-offset-4 hover:text-accent">
                 Clear
               </button>
@@ -65,9 +70,9 @@ export default function Matcher({ projects }: { projects: WebProject[] }) {
           </Reveal>
 
           <Reveal delay={0.1}>
-            <div className="min-h-[18rem] rounded-[24px] border border-line bg-surface p-6 sm:p-8">
+            <div id="matches" className="min-h-[18rem] rounded-[24px] border border-line bg-surface p-6 sm:p-8">
               {matches.length === 0 ? (
-                <p className="flex h-full min-h-[14rem] items-center text-muted">Pick one or more needs on the left.</p>
+                <p className="flex h-full min-h-[14rem] items-center text-muted">Pick one or more needs to see matching projects.</p>
               ) : (
                 <>
                   <p className="font-mono text-xs text-muted">

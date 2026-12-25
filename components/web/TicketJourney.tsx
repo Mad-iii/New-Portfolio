@@ -1,8 +1,10 @@
 "use client";
-import { useRef, useState } from "react";
-import { AnimatePresence, motion, useMotionValueEvent, useScroll, useSpring } from "framer-motion";
+import type { CSSProperties } from "react";
+import { AnimatePresence, motion } from "framer-motion";
 import Section from "../Section";
+import NextStep from "../NextStep";
 import { ease } from "@/lib/motion";
+import { useSteps } from "@/lib/useSteps";
 
 const stages = [
   { title: "Buy", body: "Public ticket sales on the client site. The customer picks a ticket and pays on a page built for the event." },
@@ -92,35 +94,22 @@ function Screen({ i }: { i: number }) {
 }
 
 export default function TicketJourney() {
-  const ref = useRef<HTMLDivElement>(null);
-  const [active, setActive] = useState(0);
-  const { scrollYProgress } = useScroll({ target: ref, offset: ["start start", "end end"] });
-  const bar = useSpring(scrollYProgress, { stiffness: 120, damping: 30 });
-  useMotionValueEvent(scrollYProgress, "change", (v) =>
-    setActive(Math.min(stages.length - 1, Math.max(0, Math.floor(v * stages.length))))
-  );
-
-  function jump(i: number) {
-    const el = ref.current;
-    if (!el) return;
-    const top = el.getBoundingClientRect().top + window.scrollY;
-    window.scrollTo({ top: top + ((el.offsetHeight - window.innerHeight) * (i + 0.5)) / stages.length, behavior: "smooth" });
-  }
+  const { ref, active, go, bar } = useSteps(stages.length);
   const s = stages[active];
 
   return (
     <Section id="journey" theme="ink" label="Journey" pad={false}>
-      <div ref={ref} className="relative" style={{ height: `${stages.length * 80 + 60}vh` }}>
-        <div className="sticky top-0 flex h-[100svh] items-center overflow-hidden pt-12">
+      <div ref={ref} className="relative roomy:h-[var(--steps-h)]" style={{ "--steps-h": `${stages.length * 80 + 60}vh` } as CSSProperties}>
+        <div className="flex items-center py-20 roomy:sticky roomy:top-0 roomy:h-[100svh] roomy:overflow-hidden roomy:pb-0 roomy:pt-12">
           <div className="wrap grid w-full items-center gap-10 lg:grid-cols-12">
             <div className="lg:col-span-5">
-              <p className="eyebrow">Scroll · FaisalabadTimes</p>
+              <p className="eyebrow">Walkthrough · FaisalabadTimes</p>
               <h2 className="text-[clamp(1.8rem,3.4vw,2.8rem)] font-bold leading-[1.05] tracking-[-0.03em]">One ticket, from purchase to the gate.</h2>
               <div className="my-5 flex gap-1.5">
                 {stages.map((x, i) => (
                   <button
                     key={x.title}
-                    onClick={() => jump(i)}
+                    onClick={() => go(i)}
                     className={`h-9 flex-1 rounded-lg border text-xs ${i === active ? "border-accent bg-accent font-semibold text-accent-fg" : "border-line text-muted"}`}
                   >
                     {x.title}
@@ -139,6 +128,7 @@ export default function TicketJourney() {
                 </motion.p>
               </AnimatePresence>
               <a href="https://www.faisalabadtimes.co/" target="_blank" rel="noreferrer" className="text-sm underline underline-offset-4">Live site ↗</a>
+              <div><NextStep active={active} count={stages.length} go={go} /></div>
             </div>
 
             <div className="lg:col-span-7">

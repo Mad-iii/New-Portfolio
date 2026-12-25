@@ -82,6 +82,7 @@ export default function Trust() {
 
   const cur = active !== null ? sentence[active] : null;
   const activeId = cur?.id;
+  const source = kpis.find((k) => k.id === activeId);
   
   return (
     <Section id="trust" theme="paper" label="Accuracy">
@@ -90,7 +91,7 @@ export default function Trust() {
           <Reveal>
             <p className="eyebrow">Why agencies trust it</p>
             <h2 className="h2">Built to be accurate first, impressive second.</h2>
-            <p className="lead mb-8 mt-5">Hover a number. Every figure is matched to the data or rejected.</p>
+            <p className="lead mb-8 mt-5"><span className="hidden fine:inline">Hover</span><span className="fine:hidden">Tap</span> a number. Every figure is matched to the data or rejected.</p>
             <div className="rounded-2xl border border-line bg-surface p-6">
               <p className="mb-4 font-mono text-xs text-muted">AI summary, checked against the fact sheet</p>
               <p className="text-[clamp(1.35rem,2.4vw,1.9rem)] font-medium leading-[1.45]">
@@ -98,8 +99,9 @@ export default function Trust() {
                   s.id || s.bad ? (
                     <button
                       key={i}
-                      onPointerEnter={() => { setHold(true); setActive(i); }}
-                      onPointerLeave={() => setHold(false)}
+                      onPointerEnter={(e) => { if (e.pointerType === "mouse") { setHold(true); setActive(i); } }}
+                      onPointerLeave={(e) => { if (e.pointerType === "mouse") setHold(false); }}
+                      onClick={() => { setHold(true); setActive(i); }}
                       onFocus={() => { setHold(true); setActive(i); }}
                       onBlur={() => setHold(false)}
                       className={`rounded px-1 font-bold underline decoration-dotted underline-offset-4 transition-colors ${
@@ -112,6 +114,9 @@ export default function Trust() {
                     <span key={i}>{s.t}</span>
                   )
                 )}
+              </p>
+              <p className="mt-4 min-h-[1.5rem] font-mono text-xs text-ok">
+                {source && `✓ matches fact sheet: ${source.label} ${source.prefix}${source.to.toLocaleString("en-US")} (${source.delta})`}
               </p>
             </div>
           </Reveal>

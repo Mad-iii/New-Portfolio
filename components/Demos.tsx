@@ -1,37 +1,26 @@
 "use client";
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState, type CSSProperties } from "react";
 import {
-  AnimatePresence, motion, useInView, useMotionValue, useMotionValueEvent, useScroll, useSpring, useTransform,
+  AnimatePresence, motion, useInView, useMotionValue, useScroll, useTransform,
 } from "framer-motion";
 import Section from "./Section";
 import Reveal from "./Reveal";
+import NextStep from "./NextStep";
 import { ease } from "@/lib/motion";
+import { useMedia } from "@/lib/useMedia";
+import { ROOMY, useSteps } from "@/lib/useSteps";
 import { chat, links, stages } from "@/lib/automation";
 
 const tone = (l: string) =>
   l.startsWith("✓") ? "text-[#4ade9a]" : l.startsWith("✗") || l.startsWith("⚑") ? "text-[#ffb454]" : "text-[#e8eefc]";
 
 function Pipeline() {
-  const ref = useRef<HTMLDivElement>(null);
-  const [active, setActive] = useState(0);
-  const { scrollYProgress } = useScroll({ target: ref, offset: ["start start", "end end"] });
-  const bar = useSpring(scrollYProgress, { stiffness: 120, damping: 30 });
-
-  useMotionValueEvent(scrollYProgress, "change", (v) =>
-    setActive(Math.min(stages.length - 1, Math.max(0, Math.floor(v * stages.length))))
-  );
+  const { ref, active, go, bar } = useSteps(stages.length);
   const stage = stages[active];
 
-  function jump(i: number) {
-    const el = ref.current;
-    if (!el) return;
-    const top = el.getBoundingClientRect().top + window.scrollY;
-    window.scrollTo({ top: top + ((el.offsetHeight - window.innerHeight) * (i + 0.5)) / stages.length, behavior: "smooth" });
-  }
-
   return (
-    <div ref={ref} className="relative" style={{ height: `${stages.length * 80 + 60}vh` }}>
-      <div className="sticky top-0 flex h-[100svh] items-center overflow-hidden pt-12">
+    <div ref={ref} className="relative roomy:h-[var(--steps-h)]" style={{ "--steps-h": `${stages.length * 80 + 60}vh` } as CSSProperties}>
+      <div className="flex items-center py-20 roomy:sticky roomy:top-0 roomy:h-[100svh] roomy:overflow-hidden roomy:pb-0 roomy:pt-12">
         <div className="wrap grid w-full items-center gap-10 lg:grid-cols-12">
           <div className="lg:col-span-5">
             <p className="eyebrow">Demo · Client reporting</p>
@@ -43,7 +32,7 @@ function Pipeline() {
               {stages.map((s, i) => (
                 <button
                   key={s.k}
-                  onClick={() => jump(i)}
+                  onClick={() => go(i)}
                   className={`h-9 flex-1 rounded-lg border text-xs ${
                     i === active ? "border-accent bg-accent font-semibold text-accent-fg" : "border-line text-muted"
                   }`}
@@ -68,6 +57,7 @@ function Pipeline() {
               <a href={links.reportDemo} target="_blank" rel="noreferrer" className="underline underline-offset-4">Live demo ↗</a>
               <a href={links.reportRepo} target="_blank" rel="noreferrer" className="underline underline-offset-4">Code ↗</a>
             </div>
+            <NextStep active={active} count={stages.length} go={go} />
           </div>
 
           <div className="lg:col-span-7">
@@ -119,6 +109,13 @@ function LeadChat() {
     return () => clearTimeout(t);
   }, [inView, n]);
 
+  function replay() {
+    setN(0);
+    // On a phone the chat sits below the button, so bring it into view.
+    const el = ref.current;
+    if (el && el.getBoundingClientRect().bottom > window.innerHeight) el.scrollIntoView({ block: "center" });
+  }
+
   return (
     <div id="lead" className="wrap section-y grid items-center gap-14 lg:grid-cols-2">
       <Reveal>
@@ -133,7 +130,7 @@ function LeadChat() {
           ))}
         </ul>
         <div className="flex flex-wrap gap-3">
-          <button onClick={() => setN(0)} className="rounded-[10px] border border-line px-4 py-2 text-sm font-semibold">
+          <button onClick={replay} className="rounded-[10px] border border-line px-4 py-2 text-sm font-semibold">
             Replay conversation
           </button>
           <a href={links.leadDemo} target="_blank" rel="noreferrer" className="rounded-[10px] border border-line px-4 py-2 text-sm font-semibold">
@@ -192,7 +189,7 @@ function Shot({ s }: { s: (typeof shots)[number] }) {
     <div
       data-cursor="Hover"
       onPointerEnter={() => setBars(s.bars.map(() => 30 + Math.random() * 65))}
-      className="flex w-[min(72vw,22rem)] shrink-0 flex-col gap-4 rounded-2xl border border-line bg-surface p-5 transition hover:-translate-y-2 hover:border-accent"
+      className="flex w-[min(72vw,22rem)] shrink-0 snap-center flex-col gap-4 rounded-2xl border border-line bg-surface p-5 transition hover:-translate-y-2 hover:border-accent"
     >
       <div
         className="flex h-52 items-end gap-1.5 rounded-[10px] p-4"
@@ -215,6 +212,7 @@ function Gallery() {
   const track = useRef<HTMLDivElement>(null);
   const dist = useMotionValue(0);
   const [distPx, setDistPx] = useState(0);
+  const roomy = useMedia(ROOMY);
   const { scrollYProgress } = useScroll({ target: outer, offset: ["start start", "end end"] });
   const x = useTransform([scrollYProgress, dist], ([p, d]: number[]) => -p * d);
 
@@ -231,17 +229,19 @@ function Gallery() {
   }, [dist]);
 
   return (
-    <div ref={outer} className="relative" style={{ height: `calc(100svh + ${distPx}px)` }}>
-      <div className="sticky top-0 flex h-[100svh] flex-col justify-center gap-8 overflow-hidden">
+    <div ref={outer} className="relative roomy:h-[var(--gallery-h)]" style={{ "--gallery-h": `calc(100svh + ${distPx}px)` } as CSSProperties}>
+      <div className="flex flex-col justify-center gap-8 py-20 roomy:sticky roomy:top-0 roomy:h-[100svh] roomy:overflow-hidden roomy:py-0">
         <div className="wrap w-full">
           <p className="eyebrow">What your client receives</p>
           <h2 className="text-[clamp(1.8rem,3.4vw,2.8rem)] font-bold leading-[1.05] tracking-[-0.03em]">
-            Five deliverables, one pipeline. <span className="text-muted">Keep scrolling.</span>
+            Five deliverables, one pipeline. <span className="text-muted"><span className="hidden roomy:inline">Keep scrolling.</span><span className="roomy:hidden">Swipe across.</span></span>
           </h2>
         </div>
-        <motion.div ref={track} style={{ x }} className="flex w-max gap-5 px-[clamp(1.1rem,4vw,2.5rem)]">
-          {shots.map((s) => <Shot key={s.label} s={s} />)}
-        </motion.div>
+        <div className="snap-x snap-mandatory overflow-x-auto pb-4 pt-2 roomy:snap-none roomy:overflow-visible roomy:p-0">
+          <motion.div ref={track} style={{ x: roomy ? x : 0 }} className="flex w-max gap-5 px-[clamp(1.1rem,4vw,2.5rem)]">
+            {shots.map((s) => <Shot key={s.label} s={s} />)}
+          </motion.div>
+        </div>
       </div>
     </div>
   );
