@@ -8,8 +8,7 @@ White-label AI automation for marketing agencies: client reporting, lead follow-
 
 ```mermaid
 flowchart TD
-    H[Hub] --> A[Automation<br/>the agency page]
-    H --> S[AI and automation<br/>one-page overview to share]
+    H[Hub] --> A[AI and automation<br/>the main page to share]
     H --> M[Machine learning]
     H --> W[Web]
     H --> D[Other areas]
@@ -17,11 +16,12 @@ flowchart TD
     L[lib/<br/>all content] -.-> H
 ```
 
-## What's on the automation page
+## What's on the AI and automation page (`/ai-automation`)
 
 - **Hero:** a before/after lens contrasting a manual spreadsheet workflow with the automated system.
 - **Demos:** a scroll-driven walkthrough of the client-reporting pipeline, an animated lead-qualification chat, and a gallery of the five deliverables a client receives.
 - **Accuracy:** an AI summary where every figure is checked against a fact sheet, plus a savings calculator.
+- **AI apps:** Scholar, Formant, Mailmind and the airport agents, read from `lib/projects.ts`.
 - **Case studies, services, process, about and FAQ, contact.**
 - **Extras:** command palette (`Ctrl/⌘ + K`), four section themes, custom cursor on mouse devices, full `prefers-reduced-motion` support.
 
@@ -81,7 +81,7 @@ Open http://localhost:3000.
 
 ## Editing content
 
-Areas of work are in `lib/domains.ts` and projects in `lib/projects.ts`. The automation page (profile, links, demo chat, case studies, services, FAQs) is in `lib/automation.ts`, and the web page is in `lib/web.ts`. Case studies and services pick an icon from `components/ServiceIcon.tsx` (`"lead"`, `"report"` or `"creative"`). Colors for the four themes are defined in `app/globals.css`.
+Areas of work are in `lib/domains.ts` and projects in `lib/projects.ts`. The AI and automation page (profile, links, demo chat, case studies, services, FAQs) is in `lib/automation.ts`, and the web page is in `lib/web.ts`. Case studies and services pick an icon from `components/ServiceIcon.tsx` (`"lead"`, `"report"` or `"creative"`). Colors for the four themes are defined in `app/globals.css`.
 
 ## Deploy
 

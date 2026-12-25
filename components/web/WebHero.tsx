@@ -57,7 +57,7 @@ export default function WebHero({ projects, calUrl }: { projects: WebProject[]; 
         <div className="wrap relative grid items-center gap-12 pb-20 pt-32 sm:pt-40 lg:grid-cols-[1fr_1.1fr]">
           <div>
             <Link href="/" className="font-mono text-sm text-muted hover:text-accent">← All work</Link>
-            <p className="eyebrow mt-6">04 · Businesses</p>
+            <p className="eyebrow mt-6">03 · Businesses</p>
             <Headline
               text={"Sites that take\nbookings, orders\nand tickets."}
               accent={["bookings", "orders", "tickets"]}

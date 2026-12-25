@@ -1,5 +1,6 @@
 "use client";
 import { Fragment, useEffect, useRef } from "react";
+import Link from "next/link";
 import {
   animate, motion, useAnimationFrame, useMotionTemplate, useMotionValue, useReducedMotion, useSpring, useTransform,
 } from "framer-motion";
@@ -186,6 +187,8 @@ export default function Hero() {
   return (
     <Section theme="paper" id="top" label="Intro" pad={false}>
       <div className="wrap pb-12 pt-32">
+        <Link href="/" className="font-mono text-sm text-muted hover:text-accent">← All work</Link>
+        <p className="eyebrow mt-5">{profile.name} · AI and automation</p>
         <motion.h1
           ref={h1}
           onPointerMove={onMove}

@@ -250,8 +250,8 @@ function Gallery() {
 export default function Demos() {
   return (
     <Section id="demos" theme="ink" label="Work" pad={false}>
-      <Pipeline />
       <LeadChat />
+      <Pipeline />
       <Gallery />
     </Section>
   );

@@ -60,7 +60,7 @@ export default function MlHero() {
         <div className="wrap relative grid items-center gap-12 pb-20 pt-32 sm:pt-40 lg:grid-cols-[1.15fr_1fr]">
           <div>
             <Link href="/" className="font-mono text-sm text-muted hover:text-accent">← All work</Link>
-            <p className="eyebrow mt-6">03 · Hiring and research</p>
+            <p className="eyebrow mt-6">02 · Hiring and research</p>
             <Headline
               text={"Models you\ncan check,\nnot just trust."}
               accent={["check"]}

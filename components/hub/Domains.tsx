@@ -5,8 +5,6 @@ import Reveal from "../Reveal";
 import { domains, domainHref, type Domain } from "@/lib/domains";
 import { flagshipOf } from "@/lib/projects";
 
-const span = (d: Domain) => (d.slug === "automation" || d.slug === "ai" ? "md:col-span-3" : "md:col-span-2");
-
 function Card({ d }: { d: Domain }) {
   const flagship = flagshipOf(d.slug);
   const live = d.status === "live";
@@ -74,7 +72,7 @@ function Card({ d }: { d: Domain }) {
 
 const included = ["Lead follow-up", "Client reporting", "Ad creative", "PDF chatbot", "AI agents", "Voice"];
 
-// The one-page overview, shown above the individual areas.
+// The main page, shown above the other areas.
 function Featured() {
   return (
     <Link
@@ -84,12 +82,11 @@ function Featured() {
       className="group grid gap-8 rounded-[20px] border border-line bg-gradient-to-br from-[#2f5cff] to-[#0f35c8] p-6 text-fg transition duration-300 hover:-translate-y-1 hover:shadow-2xl sm:p-9 lg:grid-cols-[1.2fr_0.8fr] lg:items-end"
     >
       <div>
-        <p className="font-semibold text-muted">Start here</p>
-        <h3 className="mt-3 max-w-[18ch] text-[clamp(1.9rem,4vw,3.2rem)] font-bold leading-[1.05] tracking-[-0.03em]">
-          AI and automation, on one page
+        <h3 className="max-w-[18ch] text-[clamp(1.9rem,4vw,3.2rem)] font-bold leading-[1.05] tracking-[-0.03em]">
+          AI and automation
         </h3>
         <p className="mt-4 max-w-[34rem] text-muted">
-          The lead follow-up demo, reporting, chatbots, agents and voice, with live demos and code.
+          Lead follow-up, client reporting, chatbots, agents and voice, with interactive demos and code.
         </p>
       </div>
       <div className="lg:justify-self-end">
@@ -99,7 +96,7 @@ function Featured() {
           ))}
         </ul>
         <span className="mt-6 inline-block rounded-[10px] bg-accent px-5 py-3 font-semibold text-accent-fg lg:float-right">
-          See the overview →
+          See the work →
         </span>
       </div>
     </Link>
@@ -112,7 +109,7 @@ export default function Domains() {
       <div className="wrap">
         <Reveal>
           <p className="eyebrow">Work</p>
-          <h2 className="h2 max-w-[20ch]">Start with the overview, or pick an area.</h2>
+          <h2 className="h2 max-w-[20ch]">Pick a lane.</h2>
           <p className="lead mt-5">
             Each area has its own page, its own projects and the same standard: results you can check.
           </p>
@@ -122,9 +119,9 @@ export default function Domains() {
           <Featured />
         </Reveal>
 
-        <div className="mt-4 grid gap-4 md:grid-cols-6">
+        <div className="mt-4 grid gap-4 md:grid-cols-2">
           {domains.map((d, i) => (
-            <Reveal key={d.slug} delay={i * 0.06} className={span(d)}>
+            <Reveal key={d.slug} delay={i * 0.06}>
               <Card d={d} />
             </Reveal>
           ))}

@@ -14,6 +14,7 @@ const automationActions: Action[] = [
   { l: "Lead follow-up", k: "Go to", f: go("lead") },
   { l: "Accuracy and savings calculator", k: "Go to", f: go("trust") },
   { l: "Case studies", k: "Go to", f: go("cases") },
+  { l: "AI apps", k: "Go to", f: go("ai") },
   { l: "Services", k: "Go to", f: go("services") },
   { l: "Process", k: "Go to", f: go("process") },
   { l: "About and FAQ", k: "Go to", f: go("about") },
@@ -25,7 +26,7 @@ const automationActions: Action[] = [
 ];
 
 const common = (push: (href: string) => void): Action[] => [
-  { l: "AI and automation overview", k: "Open", f: () => push("/ai-automation") },
+  { l: "AI and automation", k: "Open", f: () => push("/ai-automation") },
   ...domains
     .filter((d) => d.status === "live")
     .map((d) => ({ l: d.title, k: "Open", f: () => push(`/${d.slug}`) })),

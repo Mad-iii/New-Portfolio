@@ -6,7 +6,7 @@ export const profile = {
   ...site,
   studio: "Aghaaz",
   tagline:
-    "White-label automation for marketing agencies: client reporting, lead follow-up and creative pipelines, delivered under your brand.",
+    "I build lead follow-up, client reporting, chatbots, agents and voice tools. Try the demos or read the code.",
 };
 
 export const marquee = [

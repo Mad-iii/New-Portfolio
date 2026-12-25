@@ -68,7 +68,7 @@ const automationSections: NavItem[] = [
   { id: "home", label: "Home", icon: "home", href: "/" },
   { id: "demos", label: "Work", icon: "demos" },
   { id: "cases", label: "Case Studies", icon: "cases" },
-  { id: "services", label: "Services", icon: "services" },
+  { id: "ai", label: "AI apps", icon: "services" },
   { id: "process", label: "Process", icon: "process" },
   { id: "about", label: "About", icon: "about" },
 ];

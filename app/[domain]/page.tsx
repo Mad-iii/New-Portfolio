@@ -9,8 +9,8 @@ import { projectHref, projectsIn } from "@/lib/projects";
 import type { NavItem } from "@/components/Nav";
 
 
-// Bespoke pages (like /automation) live in their own folders and take priority over this template.
-const templated = () => domains.filter((d) => d.status === "live" && d.slug !== "automation" && d.slug !== "web" && d.slug !== "ml");
+// Bespoke pages (like /ml) live in their own folders and take priority over this template.
+const templated = () => domains.filter((d) => d.status === "live" && d.slug !== "web" && d.slug !== "ml");
 
 export function generateStaticParams() {
   return templated().map((d) => ({ domain: d.slug }));
