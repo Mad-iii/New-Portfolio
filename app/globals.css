@@ -120,3 +120,12 @@ h1, h2, h3 { text-wrap: balance; }
 .aurora::before { top: -25%; left: -10%; }
 .aurora::after { bottom: -30%; right: -10%; animation-duration: 28s; }
 @media (prefers-reduced-motion: reduce) { .aurora::before, .aurora::after { animation: none; } }
+/* ---------- 404 PAGE ---------- */
+.notfound-num { color: var(--bg); paint-order: stroke fill; -webkit-text-stroke: 5px color-mix(in srgb, var(--accent) 45%, var(--bg)); }
+.notfound-zero { color: var(--accent); -webkit-text-stroke: 0; }
+@media (prefers-reduced-motion: no-preference) {
+  .notfound-zero { display: inline-block; animation: nf-float 6s ease-in-out infinite; }
+  .notfound-check { animation: nf-in 0.4s ease-out both; }
+}
+@keyframes nf-float { 50% { transform: translateY(-4%) rotate(-4deg); } }
+@keyframes nf-in { from { opacity: 0; transform: translateY(6px); } }

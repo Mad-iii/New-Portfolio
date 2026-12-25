@@ -57,6 +57,7 @@ No backend, no CMS, no environment variables.
 
 ```
 app/          layout, page, icon.svg, Open Graph image, global CSS and themes
+assets/       fonts for the share cards (lib/shareCard.tsx draws the picture shown on WhatsApp, Meta apps and LinkedIn)
 components/   one file per section, plus shared UI (Nav, Palette, Cursor, Logo, ServiceIcon, ...)
 lib/          site.ts, domains.ts, projects.ts, automation.ts, web.ts (content), plus motion and media helpers
 ```
