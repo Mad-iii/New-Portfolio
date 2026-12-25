@@ -14,7 +14,7 @@ import Domains from "@/components/hub/Domains";
 import Method from "@/components/hub/Method";
 import HubAbout from "@/components/hub/HubAbout";
 
-const phrases = ["Machine learning", "LLM apps", "Automation", "Web", "CRM", "Checked by design"];
+const phrases = ["Automation", "LLM apps", "Machine learning", "Web", "CRM", "Checked by design"];
 
 const contactCopy = {
   eyebrow: "Get in touch",

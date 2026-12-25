@@ -99,7 +99,8 @@ export default function AiAutomation() {
       <Section id="top" theme="navy" label="Intro" className="pt-32! sm:pt-40!">
         <div className="wrap">
           <Reveal>
-            <p className="eyebrow">Mahd Sadiq · AI undergraduate · Pakistan (UTC+5)</p>
+            <Link href="/" className="font-mono text-sm text-muted hover:text-accent">← All work</Link>
+            <p className="eyebrow mt-6">Mahd Sadiq · AI undergraduate · Pakistan (UTC+5)</p>
             <h1 className="max-w-[14ch] text-[clamp(2.6rem,7vw,5.6rem)] font-bold leading-[1.02] tracking-[-0.035em]">
               AI and automation that does real work.
             </h1>

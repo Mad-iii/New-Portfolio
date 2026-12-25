@@ -73,6 +73,7 @@ const automationSections: NavItem[] = [
   { id: "about", label: "About", icon: "about" },
 ];
 const hubSections: NavItem[] = [
+  { id: "overview", label: "AI and automation", icon: "services", href: "/ai-automation" },
   { id: "work", label: "Work", icon: "demos" },
   { id: "method", label: "Method", icon: "process" },
   { id: "about", label: "About", icon: "about" },

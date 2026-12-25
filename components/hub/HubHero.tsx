@@ -91,7 +91,7 @@ export default function HubHero() {
             transition={{ duration: dur.base, ease, delay: 0.7 }}
             className="lead mt-6"
           >
-            ML services, LLM apps and automation where code calculates the numbers and every output is verified
+            Automation, LLM apps and ML services where code calculates the numbers and every output is verified
             before it ships.
           </motion.p>
 

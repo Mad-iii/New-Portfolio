@@ -15,17 +15,8 @@ export type Domain = {
 
 export const domains: Domain[] = [
   {
-    slug: "ml",
-    index: "01",
-    title: "Machine learning",
-    pitch: "Models with a baseline, a held-out test set and a reproducible pipeline, served behind an API.",
-    audience: "Hiring and research",
-    theme: "ink",
-    status: "live",
-  },
-  {
     slug: "automation",
-    index: "02",
+    index: "01",
     title: "Automation",
     pitch: "Client reporting, lead follow-up and ad-creative pipelines where code does the maths and a check approves the output.",
     audience: "Agencies",
@@ -34,11 +25,20 @@ export const domains: Domain[] = [
   },
   {
     slug: "ai",
-    index: "03",
+    index: "02",
     title: "LLM apps",
     pitch: "Retrieval, agents and assistants whose answers cite their source.",
     audience: "Teams building with LLMs",
     theme: "mist",
+    status: "live",
+  },
+  {
+    slug: "ml",
+    index: "03",
+    title: "Machine learning",
+    pitch: "Models with a baseline, a held-out test set and a reproducible pipeline, served behind an API.",
+    audience: "Hiring and research",
+    theme: "ink",
     status: "live",
   },
   {
